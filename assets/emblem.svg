@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="NoForceLab emblem">
+  <g fill="none" stroke="#B99A5C" stroke-width="1.3">
+    <circle cx="60" cy="60" r="52"/>
+    <line x1="8" y1="68" x2="112" y2="68"/>
+    <path d="M35 68a25 25 0 0 0 50 0"/>
+    <path d="M46 68a14 14 0 0 0 28 0"/>
+  </g>
+  <g clip-path="url(#c)">
+    <g stroke="#B99A5C" stroke-width="0.9">
+      <line x1="4" y1="82" x2="116" y2="82"/>
+      <line x1="4" y1="86.4" x2="116" y2="86.4"/>
+      <line x1="4" y1="90.8" x2="116" y2="90.8"/>
+      <line x1="4" y1="95.2" x2="116" y2="95.2"/>
+      <line x1="4" y1="99.6" x2="116" y2="99.6"/>
+      <line x1="4" y1="104" x2="116" y2="104"/>
+      <line x1="4" y1="108.4" x2="116" y2="108.4"/>
+    </g>
+  </g>
+  <circle cx="60" cy="32" r="6" fill="#B99A5C"/>
+  <defs>
+    <clipPath id="c"><circle cx="60" cy="60" r="51.4"/></clipPath>
+  </defs>
+</svg>
