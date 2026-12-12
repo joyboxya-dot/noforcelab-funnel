@@ -79,7 +79,7 @@
   /* ---- analytics (GA4) ----
      Paste the funnel's GA4 web-stream measurement ID below (the G-... value).
      While it still holds the placeholder, no script is loaded and no hit is sent. */
-  var GA_ID = 'G-XXXXXXXXXX';
+  var GA_ID = 'G-FV0WCYQ48Y';
 
   var TYPES = {
     restrict_rebound: {
