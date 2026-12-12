@@ -76,6 +76,11 @@
   var GUMROAD_URL = 'https://noforcelab.gumroad.com/l/effortless-diet';
   var GUMROAD_FREE_URL = 'https://noforcelab.gumroad.com/l/free-starter';
 
+  /* ---- analytics (GA4) ----
+     Paste the funnel's GA4 web-stream measurement ID below (the G-... value).
+     While it still holds the placeholder, no script is loaded and no hit is sent. */
+  var GA_ID = 'G-XXXXXXXXXX';
+
   var TYPES = {
     restrict_rebound: {
       name: 'The Restrict-and-Rebound Pattern',
@@ -363,12 +368,80 @@
     if (els.freeCta) els.freeCta.setAttribute('href', GUMROAD_FREE_URL);
 
     show('result');
+
+    gaEvent('quiz_complete', {
+      pattern_score: est.patternScore,
+      tendency_score: est.tendencyScore,
+      result_type: typeId,
+      focus_weeks: est.focusWeeks
+    });
   }
+
+  /* ---- analytics ---- */
+
+  // Where this visit came from: UTM tags on the link, else the referring site.
+  var traffic = (function () {
+    var params = new URLSearchParams(window.location.search);
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+    var found = {};
+    keys.forEach(function (key) {
+      var value = params.get(key);
+      if (value) found[key] = value;
+    });
+    if (!found.utm_source) {
+      var ref = document.referrer || '';
+      if (ref) {
+        try {
+          var host = new URL(ref).hostname.replace(/^www\./, '');
+          if (host && host !== window.location.hostname) found.referrer = host;
+        } catch (err) { /* not a URL — ignore */ }
+      }
+    }
+    try {
+      if (Object.keys(found).length) {
+        window.sessionStorage.setItem('nfl_traffic', JSON.stringify(found));
+      } else {
+        var saved = window.sessionStorage.getItem('nfl_traffic');
+        if (saved) found = JSON.parse(saved);
+      }
+    } catch (err) { /* storage unavailable — keep what we have */ }
+    return found;
+  })();
+
+  function initAnalytics() {
+    if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID)) return;
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(tag);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { anonymize_ip: true });
+  }
+
+  function gaEvent(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    var payload = {};
+    Object.keys(traffic).forEach(function (key) { payload['source_' + key] = traffic[key]; });
+    if (params) {
+      Object.keys(params).forEach(function (key) { payload[key] = params[key]; });
+    }
+    window.gtag('event', name, payload);
+  }
+
+  initAnalytics();
 
   /* ---- events ---- */
 
-  els.start.addEventListener('click', startQuiz);
-  els.retake.addEventListener('click', startQuiz);
+  els.start.addEventListener('click', function () {
+    gaEvent('quiz_start', { entry: 'intro' });
+    startQuiz();
+  });
+  els.retake.addEventListener('click', function () {
+    gaEvent('quiz_start', { entry: 'retake' });
+    startQuiz();
+  });
   els.back.addEventListener('click', goBack);
 
   els.answers.addEventListener('click', function (event) {
@@ -376,6 +449,15 @@
     if (!btn || !els.answers.contains(btn)) return;
     pick(btn.getAttribute('data-answer'));
   });
+
+  els.cta.addEventListener('click', function () {
+    gaEvent('gumroad_click', { product: 'effortless_diet', price_usd: 29 });
+  });
+  if (els.freeCta) {
+    els.freeCta.addEventListener('click', function () {
+      gaEvent('gumroad_click', { product: 'free_starter', price_usd: 0 });
+    });
+  }
 
   document.addEventListener('keydown', function (event) {
     if (!screens.quiz.classList.contains('is-active')) return;
