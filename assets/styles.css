@@ -649,11 +649,19 @@ summary:focus-visible {
   color: #F6F2E7;
 }
 
+/* The cover keeps its own column at a fixed width. The text column is
+   minmax(0, 1fr) so a long word in the copy can never widen it into (or push
+   the cover past) the card — text and cover stay in separate columns at every
+   viewport width. */
 .cta-grid {
   display: grid;
-  grid-template-columns: 1fr 86px;
+  grid-template-columns: minmax(0, 1fr) 86px;
   gap: 16px;
   align-items: start;
+}
+
+.cta-grid > div {
+  min-width: 0;
 }
 
 .cta-eyebrow {
@@ -718,6 +726,7 @@ summary:focus-visible {
   font-size: 12.5px;
   line-height: 1.5;
   color: rgba(246, 242, 231, .72);
+  overflow-wrap: break-word;
 }
 
 .cta img {
@@ -823,7 +832,7 @@ summary:focus-visible {
 
 @media (max-width: 349px) {
   .app { padding: 0 18px; }
-  .cta-grid { grid-template-columns: 1fr 74px; }
+  .cta-grid { grid-template-columns: minmax(0, 1fr) 74px; }
   .cta img { width: 74px; height: 111px; }
   .scores { grid-template-columns: 1fr; }
   .score-band { min-height: 0; }
