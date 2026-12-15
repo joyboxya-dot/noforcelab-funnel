@@ -175,13 +175,13 @@
         </div>
         <img src="assets/cover.jpg" alt="Effortless Diet book cover" width="86" height="129" loading="lazy" />
       </div>
-      <a class="cta-btn" id="cta-link" href="https://noforcelab.gumroad.com/l/effortless-diet" target="_blank" rel="noopener noreferrer">Get the Complete 4-Stage Guide &mdash; $29</a>
-      <p class="cta-note">One-time purchase &middot; opens Gumroad in a new tab</p>
+      <a class="cta-btn" id="cta-link" href="https://noforcelab.gumroad.com/l/effortless-diet">Get the Complete 4-Stage Guide &mdash; $29</a>
+      <p class="cta-note">One-time purchase</p>
 
       <div class="cta-alt">
         <p class="cta-or">Not ready for the full book?</p>
-        <a class="cta-btn cta-btn-ghost" id="free-cta-link" href="https://noforcelab.gumroad.com/l/free-starter" target="_blank" rel="noopener noreferrer">Get the Free 10-Page Starter Guide ($0)</a>
-        <p class="cta-note">Instant PDF download &middot; opens Gumroad in a new tab</p>
+        <a class="cta-btn cta-btn-ghost" id="free-cta-link" href="https://noforcelab.gumroad.com/l/free-starter">Get the Free 10-Page Starter Guide ($0)</a>
+        <p class="cta-note">Instant PDF download</p>
       </div>
     </section>
 
@@ -194,6 +194,17 @@
   </section>
 
 </div>
+
+<!-- Sticky buy bar: kept outside the screens so the screen entrance animation
+     cannot turn it into an ancestor-positioned element. -->
+<div class="buybar" id="buybar" role="region" aria-label="Get the complete guide" hidden>
+  <div class="buybar-copy">
+    <p class="buybar-price"><s>$49</s>$29</p>
+    <p class="buybar-meta">193 pages &middot; PDF</p>
+  </div>
+  <a class="buybar-btn" id="buybar-link" href="https://noforcelab.gumroad.com/l/effortless-diet">Get the guide &mdash; $29</a>
+</div>
+
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -219,14 +219,50 @@
     chipTendency: $('chip-tendency'),
     retake: $('retake-btn'),
     cta: $('cta-link'),
-    freeCta: $('free-cta-link')
+    freeCta: $('free-cta-link'),
+    ctaCard: document.querySelector('.cta'),
+    bar: $('buybar'),
+    barLink: $('buybar-link')
   };
+
+  /* ---- sticky buy bar (result screen only) ----
+     Shown on the result screen, not on the safety result (the element is kept
+     hidden there), and hidden again while the in-page CTA card is on screen so
+     the same button never appears twice. */
+
+  var barOn = false;
+
+  function placeBar() {
+    if (!els.bar) return;
+    var on = !!screens.result && screens.result.classList.contains('is-active') && els.safety.hidden;
+    barOn = on;
+    els.bar.hidden = !on;
+    document.body.classList.toggle('buybar-open', on);
+    if (on) {
+      window.requestAnimationFrame(function () { els.bar.classList.add('is-shown'); });
+    } else {
+      els.bar.classList.remove('is-shown');
+    }
+  }
+
+  function watchCtaCard() {
+    if (!els.bar || !els.ctaCard || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!barOn) return;
+        if (entry.isIntersecting) els.bar.classList.remove('is-shown');
+        else els.bar.classList.add('is-shown');
+      });
+    }, { threshold: 0.35 });
+    io.observe(els.ctaCard);
+  }
 
   function show(name) {
     Object.keys(screens).forEach(function (key) {
       screens[key].classList.toggle('is-active', key === name);
     });
     window.scrollTo(0, 0);
+    placeBar();
   }
 
   /* ---- quiz ---- */
@@ -366,6 +402,7 @@
     renderSafety(est.safetyFlags);
     els.cta.setAttribute('href', GUMROAD_URL);
     if (els.freeCta) els.freeCta.setAttribute('href', GUMROAD_FREE_URL);
+    if (els.barLink) els.barLink.setAttribute('href', GUMROAD_URL);
 
     show('result');
 
@@ -451,13 +488,20 @@
   });
 
   els.cta.addEventListener('click', function () {
-    gaEvent('gumroad_click', { product: 'effortless_diet', price_usd: 29 });
+    gaEvent('gumroad_click', { product: 'effortless_diet', price_usd: 29, cta_position: 'inline' });
   });
   if (els.freeCta) {
     els.freeCta.addEventListener('click', function () {
-      gaEvent('gumroad_click', { product: 'free_starter', price_usd: 0 });
+      gaEvent('gumroad_click', { product: 'free_starter', price_usd: 0, cta_position: 'inline' });
     });
   }
+  if (els.barLink) {
+    els.barLink.addEventListener('click', function () {
+      gaEvent('gumroad_click', { product: 'effortless_diet', price_usd: 29, cta_position: 'sticky' });
+    });
+  }
+
+  watchCtaCard();
 
   document.addEventListener('keydown', function (event) {
     if (!screens.quiz.classList.contains('is-active')) return;
