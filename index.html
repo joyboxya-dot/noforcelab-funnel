@@ -4,12 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>The 60-Second Pattern Read — NoForceLab</title>
-<meta name="description" content="Thirty quick questions about how you eat — not how much willpower you have. See the pattern underneath the diet cycle in about a minute." />
+<meta name="description" content="Ten quick questions about how you eat — not how much willpower you have. In about 30 seconds, see the pattern underneath the diet cycle and one thing to try tonight." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="NoForceLab" />
 <meta property="og:url" content="https://joyboxya-dot.github.io/noforcelab-funnel/" />
 <meta property="og:title" content="The 60-Second Pattern Read — NoForceLab" />
-<meta property="og:description" content="Thirty quick questions about how you eat — not how much willpower you have. See the pattern underneath the diet cycle in about a minute." />
+<meta property="og:description" content="Ten quick questions about how you eat — not how much willpower you have. In about 30 seconds, see the pattern underneath the diet cycle and one thing to try tonight." />
 <meta property="og:image" content="https://joyboxya-dot.github.io/noforcelab-funnel/assets/og-cover.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1280" />
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Effortless Diet — NoForceLab" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="The 60-Second Pattern Read — NoForceLab" />
-<meta name="twitter:description" content="Thirty quick questions about how you eat — not how much willpower you have. See the pattern underneath the diet cycle in about a minute." />
+<meta name="twitter:description" content="Ten quick questions about how you eat — not how much willpower you have. In about 30 seconds, see the pattern underneath the diet cycle and one thing to try tonight." />
 <meta name="twitter:image" content="https://joyboxya-dot.github.io/noforcelab-funnel/assets/og-cover.jpg" />
 <meta name="twitter:image:alt" content="Effortless Diet — NoForceLab" />
 <meta name="theme-color" content="#0D4F4E" />
@@ -42,12 +42,12 @@
       <img class="emblem" src="assets/emblem.svg" alt="" width="64" height="64" />
       <p class="eyebrow">The 60-second pattern read</p>
       <h1 id="intro-title">What&rsquo;s really driving your eating?</h1>
-      <p class="intro-lead">Thirty quick questions about <em>how</em> you eat and decide &mdash; not how much willpower you have. In about a minute, you&rsquo;ll see the pattern underneath the diet cycle, and where to start.</p>
+      <p class="intro-lead">Ten quick questions about <em>how</em> you eat &mdash; not how much willpower you have. In about 30 seconds, you&rsquo;ll see the real reason your diet breaks by Sunday &mdash; and one thing to try tonight.</p>
     </div>
 
     <div class="intro-foot">
       <button class="btn btn-primary" id="start-btn" type="button">Start the read<span class="btn-arrow" aria-hidden="true">&rarr;</span></button>
-      <p class="micro">30 questions &middot; about 1 minute &middot; no sign-up</p>
+      <p class="micro">10 questions &middot; about 30 seconds &middot; no sign-up</p>
       <p class="micro micro-soft">A habit-pattern read, not a medical diagnosis.</p>
     </div>
   </section>
@@ -59,10 +59,10 @@
         <button class="icon-btn" id="back-btn" type="button" aria-label="Previous question">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <span class="counter" id="counter">01 / 30</span>
-        <span class="part" id="part-label">Part 1 &middot; Eating pattern</span>
+        <span class="counter" id="counter">01 / 10</span>
+        <span class="part" id="part-label">Part 1 &middot; How you eat</span>
       </div>
-      <div class="progress" role="progressbar" aria-label="Question progress" aria-valuemin="1" aria-valuemax="30" aria-valuenow="1" id="progress">
+      <div class="progress" role="progressbar" aria-label="Question progress" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" id="progress">
         <span id="progress-fill"></span>
       </div>
     </header>
@@ -102,42 +102,39 @@
         <p class="safety-note">This page won&rsquo;t suggest fasting or cutting food. Please talk with a doctor or therapist before changing how you eat.</p>
       </div>
 
+      <p class="pattern-name" id="result-pattern"></p>
       <p class="lead" id="result-lead"></p>
       <p class="result-detail" id="result-detail"></p>
     </div>
 
-    <div class="scores">
-      <div class="score-card">
-        <p class="score-label">Pattern signals</p>
-        <p class="score-value"><span id="pattern-score">0</span><span class="of">/15</span></p>
-        <p class="score-band" id="pattern-band"></p>
-        <div class="bar" aria-hidden="true"><i id="pattern-bar"></i></div>
-        <p class="score-weeks" id="pattern-weeks"></p>
-      </div>
-      <div class="score-card">
-        <p class="score-label">Tendency signals</p>
-        <p class="score-value"><span id="tendency-score">0</span><span class="of">/15</span></p>
-        <p class="score-band" id="tendency-band"></p>
-        <div class="bar" aria-hidden="true"><i id="tendency-bar"></i></div>
-        <p class="score-weeks" id="tendency-weeks"></p>
-      </div>
+    <div class="tonight" id="tonight">
+      <p class="tonight-label">Tonight &middot; try this once</p>
+      <p class="tonight-action" id="tonight-action"></p>
+      <p class="tonight-why" id="tonight-why"></p>
     </div>
 
-    <div class="focus">
-      <p class="focus-label">Gentle focus estimate</p>
-      <p class="focus-value"><span id="focus-weeks">1</span> <span class="focus-unit" id="focus-unit">week</span></p>
-      <p class="focus-sub">Not a deadline. The pace at which the signals in your answers usually settle when the order is right.</p>
-      <div class="focus-break">
-        <span class="chip">Foundation &middot; 1 wk</span>
-        <span class="chip" id="chip-pattern">Pattern &middot; +0</span>
-        <span class="chip" id="chip-tendency">Tendency &middot; +0</span>
-      </div>
-    </div>
+    <p class="bridge">That was Stage 0. The rest of the order &mdash; nutrient debt, gut, hormones &mdash; is in the book below.</p>
 
-    <details class="how">
-      <summary>How this estimate is built</summary>
-      <p>One foundation week, plus 0, 2, or 6 weeks for pattern signals (6&ndash;10 and 11&plus; answers), plus 0, 8, or 16 weeks for tendency signals (6&ndash;10 and 11&plus; answers). The two scores count different things, so they add up rather than average out.</p>
-    </details>
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="cta-grid">
+        <div>
+          <p class="cta-eyebrow">The complete guide</p>
+          <h3 id="cta-title">Effortless Diet</h3>
+          <p class="cta-sub">Learn to Be Naturally Thin</p>
+          <p class="cta-price"><span class="price-was">$49</span><span class="price-now">$29</span><span class="price-limit">Launch price &middot; first 20 copies</span></p>
+          <p class="cta-body">The full 4-stage framework, in order &mdash; 193 pages, instant PDF. Includes the 14-day tracker and templates.</p>
+        </div>
+        <img src="assets/cover.jpg" alt="Effortless Diet book cover" width="86" height="129" loading="lazy" />
+      </div>
+      <a class="cta-btn" id="cta-link" href="https://noforcelab.gumroad.com/l/effortless-diet">Get the Complete 4-Stage Guide &mdash; $29</a>
+      <p class="cta-note">One-time purchase</p>
+
+      <div class="cta-alt">
+        <p class="cta-or">Not ready for the full book?</p>
+        <a class="cta-btn cta-btn-ghost" id="free-cta-link" href="https://noforcelab.gumroad.com/l/free-starter">Get the Free 10-Page Starter Guide ($0)</a>
+        <p class="cta-note">Instant PDF download</p>
+      </div>
+    </section>
 
     <section class="section">
       <p class="eyebrow">The lens</p>
@@ -161,27 +158,6 @@
           <span class="stage-num">3</span>
           <div><h4>Hormones</h4><p>Let the signal settle: insulin, ghrelin, leptin, cortisol, thyroid. This is where &ldquo;naturally thin&rdquo; starts to hold.</p></div>
         </div>
-      </div>
-    </section>
-
-    <section class="cta" aria-labelledby="cta-title">
-      <div class="cta-grid">
-        <div>
-          <p class="cta-eyebrow">The complete guide</p>
-          <h3 id="cta-title">Effortless Diet</h3>
-          <p class="cta-sub">Learn to Be Naturally Thin</p>
-          <p class="cta-price"><span class="price-was">$49</span><span class="price-now">$29</span><span class="price-limit">Launch price &middot; first 20 copies</span></p>
-          <p class="cta-body">The full 4-stage framework, in order &mdash; 193 pages, instant PDF. Includes the 14-day tracker and templates.</p>
-        </div>
-        <img src="assets/cover.jpg" alt="Effortless Diet book cover" width="86" height="129" loading="lazy" />
-      </div>
-      <a class="cta-btn" id="cta-link" href="https://noforcelab.gumroad.com/l/effortless-diet">Get the Complete 4-Stage Guide &mdash; $29</a>
-      <p class="cta-note">One-time purchase</p>
-
-      <div class="cta-alt">
-        <p class="cta-or">Not ready for the full book?</p>
-        <a class="cta-btn cta-btn-ghost" id="free-cta-link" href="https://noforcelab.gumroad.com/l/free-starter">Get the Free 10-Page Starter Guide ($0)</a>
-        <p class="cta-note">Instant PDF download</p>
       </div>
     </section>
 

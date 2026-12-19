@@ -1,7 +1,8 @@
 # NoForceLab — 60-Second Pattern Read
 
 A static, dependency-free landing funnel for the NoForceLab US edition. Three screens:
-intro → 30-question pattern read → result with focus estimate and a $29 Gumroad CTA.
+intro → 10-question pattern read (about 30 seconds) → result with one plain reason,
+one thing to try tonight, and a $29 Gumroad CTA with a sticky buy bar.
 
 ```
 index.html            all three screens (intro, quiz, result)
@@ -12,7 +13,7 @@ assets/cover.jpg      book cover thumbnail for the CTA
 assets/emblem.svg     brand emblem (also the favicon)
 ```
 
-There is no build step, no framework, no analytics, and no cookies.
+There is no build step, no framework, and no cookies.
 
 ## Run locally
 
@@ -31,19 +32,34 @@ python3 -m http.server 8000
 ## Where to change things
 
 - **Gumroad link** — `assets/app.js` (`GUMROAD_URL` and `GUMROAD_FREE_URL`) and the `href`s on `#cta-link` / `#free-cta-link` in `index.html`.
-- **Price / page count / product copy** — the `.cta` block in `index.html` (the free starter button lives in `.cta-alt`).
-- **Questions** — `PATTERN_QUESTIONS` and `TENDENCY_QUESTIONS` in `assets/app.js`. Keep 15 + 15 and the `scoreOn` values to preserve the scoring formula.
-- **Result copy** — `TYPES` in `assets/app.js` (headline, lead, detail per pattern).
+- **Price / page count / product copy** — the `.cta` block in `index.html` (the free starter button lives in `.cta-alt`). The sticky buy bar is `#buybar` at the end of `index.html`.
+- **Questions** — `PATTERN_QUESTIONS` (7 items) and `SAFETY_QUESTIONS` (3 items) in `assets/app.js`. Keep every `safetyFlag` item to preserve the crisis-screen trigger.
+- **Result copy** — `TYPES` in `assets/app.js` (`reason`, `name`, `lead`, `detail`, `tonight`, `tonightWhy` per pattern).
 - **Free sample / email capture** — the secondary offer is in the `.cta-alt` block at the bottom of `<section class="cta">` (`$0` starter guide, `https://noforcelab.gumroad.com/l/free-starter`). Nothing in the script depends on that position.
 
-## Scoring (mirrors the original coaching-estimate sheet)
+## Questions and scoring (compressed 2026-12-18)
 
-- Pattern score: +1 per `yes` on the 15 pattern items (0–15).
-- Tendency score: +1 per `yes` on f19/f25/f31, +1 per `no` on the other 12 tendency items (0–15).
-- Weeks: pattern 0/2/6 at 0–5/6–10/11+; tendency 0/8/16 at 0–5/6–10/11+.
-- Focus estimate = 1 + pattern weeks + tendency weeks (1–23).
-- Safety flags on `yes` to f7 (purge urge), f10 (chew/spit), f25 (self-harm). When any is set, the “Before the rest” panel appears directly under the result title, above every score and the CTA, with 988, the National Alliance for Eating Disorders helpline (1-866-662-1235), 741741, and 911.
+10 questions total (`TOTAL = 10`, counter `01 / 10` → `10 / 10`):
+
+- **Part 1 · How you eat — 7 items:** f16 (food on my mind), f6 (limit eating window), f2 (swap for a “safer” food), f5 (eat only a little), f13 (snack on impulse, feel low), f3 (eat what I didn’t want, regret), f12 (sleep and bedtime irregular).
+- **Part 2 · A quick check-in — 3 safety items:** f7 (purge urge), f10 (chew/spit), f25 (self-harm). Yes on any of these sets the same flags as before and shows the “Before the rest” panel directly under the result title, with 988, the National Alliance for Eating Disorders helpline (1-866-662-1235), 741741, and 911. The sticky buy bar stays hidden on that result and the “Tonight” card is not shown.
+
+Result logic (`evaluate()` in `assets/app.js`):
+
+- `restrict = f6 + f2 + f5`, `mood = f13 + f3`, `rhythm = f12 + f16`, `night = f12 + f13`; the largest wins, ties in that order (restrict → mood → rhythm → night). Zero yes answers → `clear`.
+- Result types: `restrict_rebound`, `stress_eat`, `irregular`, `night_reward`, `clear`.
+- `quiz_complete` sends `result_type`, `signal_count` (0–7), `safety_flag` (`yes`/`no`).
+
+## Analytics
+
+- GA4 web stream `G-FV0WCYQ48Y`; events `quiz_start` (intro/retake), `quiz_complete`, `gumroad_click` (`product`, `price_usd`, `cta_position`: `sticky` for the bottom bar, `inline` for the in-page links).
+- UTM tags / referrer are stored in `sessionStorage['nfl_traffic']` and sent as `source_*` params. No other storage, no cookies.
+
+## Sticky buy bar
+
+- 68 px bar fixed to the bottom of the result screen (48 px button), hidden when the safety result is shown, and hidden while the in-page `.cta` card is at least 35% in view (IntersectionObserver) so the same offer never appears twice.
+- `body.buybar-open` adds 88 px bottom padding while the bar is on.
 
 ## Tested
 
-Chromium at 390×844 (primary), 360×740, 430×932, 1024×900: no horizontal overflow, no console errors, intro and quiz fit the viewport without scrolling, CTA opens the Gumroad product in a new tab. All 8 answer-set fidelity runs matched the source scoring exactly.
+Chromium headless at 390×844 and 360×740 (mobile, touch): intro fits the viewport without scroll; every one of the 5 result types + safety path + all-“Not sure” path walks end-to-end; 0 console errors; no horizontal overflow; sticky bar shown on result, hidden with the CTA card in view, hidden on the safety result; dataLayer receives `quiz_start`, `quiz_complete`, and `gumroad_click` with `cta_position` `sticky`/`inline`.

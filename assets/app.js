@@ -1,182 +1,114 @@
 /* NoForceLab — 60-second pattern read
-   Questions and scoring mirror the original coaching-estimate sheet:
-   15 pattern items + 15 tendency items, with the same scoreOn rules,
-   week thresholds, and safety flags. */
+   Compressed 10-question read: 7 eating-pattern items + 3 safety check-ins.
+   The three safety items keep the original trigger flags (purge urge,
+   chewing/spitting, self-harm) so the crisis panel appears exactly as before.
+   The result gives one plain reason + one thing to try tonight, then the book. */
 (function () {
   'use strict';
 
   var PATTERN_QUESTIONS = [
-    { id: 'f2',  axis: 'pattern', scoreOn: 'yes',
-      prompt: 'When I want something, I swap it for a “safer” food that won’t make me gain weight.' },
-    { id: 'f3',  axis: 'pattern', scoreOn: 'yes',
-      prompt: 'I sometimes eat food I didn’t even want, and then regret it.' },
-    { id: 'f4',  axis: 'pattern', scoreOn: 'yes',
-      prompt: 'I’m good at holding back from the foods I actually want.' },
-    { id: 'f5',  axis: 'pattern', scoreOn: 'yes',
-      prompt: 'When I want something, I try to eat only a little of it.' },
-    { id: 'f6',  axis: 'pattern', scoreOn: 'yes',
-      prompt: 'I believe I have to limit my eating window to lose weight.' },
-    { id: 'f7',  axis: 'pattern', scoreOn: 'yes', safetyFlag: 'purge_urge',
+    { id: 'f16', prompt: 'Food is on my mind for most of the day.' },
+    { id: 'f6',  prompt: 'I believe I have to limit my eating window to lose weight.' },
+    { id: 'f2',  prompt: 'When I want something, I swap it for a “safer” food that won’t make me gain weight.' },
+    { id: 'f5',  prompt: 'When I want something, I try to eat only a little of it.' },
+    { id: 'f13', prompt: 'I often snack on impulse, then feel low afterwards.' },
+    { id: 'f3',  prompt: 'I sometimes eat food I didn’t even want, and then regret it.' },
+    { id: 'f12', prompt: 'My sleep isn’t good, and my bedtime is irregular.' }
+  ];
+
+  var SAFETY_QUESTIONS = [
+    { id: 'f7',  safetyFlag: 'purge_urge',
       prompt: 'After eating too much, I sometimes feel like throwing it up.' },
-    { id: 'f8',  axis: 'pattern', scoreOn: 'yes',
-      prompt: 'I’ve tried low-carb or carnivore, and it didn’t last.' },
-    { id: 'f9',  axis: 'pattern', scoreOn: 'yes',
-      prompt: 'I’ve tried intermittent fasting, and it didn’t last.' },
-    { id: 'f10', axis: 'pattern', scoreOn: 'yes', safetyFlag: 'chew_spit',
+    { id: 'f10', safetyFlag: 'chew_spit',
       prompt: 'When I really want to eat but fear the weight, I chew food and spit it out.' },
-    { id: 'f11', axis: 'pattern', scoreOn: 'yes',
-      prompt: 'I know a lot about different diets.' },
-    { id: 'f12', axis: 'pattern', scoreOn: 'yes',
-      prompt: 'My sleep isn’t good, and my bedtime is irregular.' },
-    { id: 'f13', axis: 'pattern', scoreOn: 'yes',
-      prompt: 'I often snack on impulse, then feel low afterwards.' },
-    { id: 'f14', axis: 'pattern', scoreOn: 'yes',
-      prompt: 'I’ve had an eating disorder in the past — bingeing and purging, or chewing and spitting.' },
-    { id: 'f15', axis: 'pattern', scoreOn: 'yes',
-      prompt: 'I often avoid food because I’m afraid of it.' },
-    { id: 'f16', axis: 'pattern', scoreOn: 'yes',
-      prompt: 'Food is on my mind for most of the day.' }
+    { id: 'f25', safetyFlag: 'self_harm',
+      prompt: 'I’ve felt so low that I’ve thought about wanting to die.' }
   ];
 
-  var TENDENCY_QUESTIONS = [
-    { id: 'f17', axis: 'tendency', scoreOn: 'no',
-      prompt: 'I look for efficiency in the way I work.' },
-    { id: 'f18', axis: 'tendency', scoreOn: 'no',
-      prompt: 'I usually find it easy to read what people really mean.' },
-    { id: 'f19', axis: 'tendency', scoreOn: 'yes',
-      prompt: 'When there’s something I have to do, it’s hard to focus on what I’m doing now.' },
-    { id: 'f20', axis: 'tendency', scoreOn: 'no',
-      prompt: 'I often enjoy picking up the hidden meaning in what I read.' },
-    { id: 'f21', axis: 'tendency', scoreOn: 'no',
-      prompt: 'I enjoy reading books.' },
-    { id: 'f22', axis: 'tendency', scoreOn: 'no',
-      prompt: 'I don’t much care what other people do or think.' },
-    { id: 'f23', axis: 'tendency', scoreOn: 'no',
-      prompt: 'My health and happiness come before everything else.' },
-    { id: 'f24', axis: 'tendency', scoreOn: 'no',
-      prompt: 'I don’t keep browsing new sale items; I buy what I need without delay.' },
-    { id: 'f25', axis: 'tendency', scoreOn: 'yes', safetyFlag: 'self_harm',
-      prompt: 'I’ve felt so low that I’ve thought about wanting to die.' },
-    { id: 'f26', axis: 'tendency', scoreOn: 'no',
-      prompt: 'I don’t pick at things that aren’t the point — spelling, tone, or how someone looks.' },
-    { id: 'f27', axis: 'tendency', scoreOn: 'no',
-      prompt: 'I’m laid-back, and no one has ever called me rushed.' },
-    { id: 'f28', axis: 'tendency', scoreOn: 'no',
-      prompt: 'I’ve rarely found it hard to chat with people.' },
-    { id: 'f29', axis: 'tendency', scoreOn: 'no',
-      prompt: 'I often enjoy quiet reflection.' },
-    { id: 'f30', axis: 'tendency', scoreOn: 'no',
-      prompt: 'I like my life.' },
-    { id: 'f31', axis: 'tendency', scoreOn: 'yes',
-      prompt: 'I enjoy copying what other people do.' }
-  ];
-
-  var QUESTIONS = PATTERN_QUESTIONS.concat(TENDENCY_QUESTIONS);
+  var QUESTIONS = PATTERN_QUESTIONS.concat(SAFETY_QUESTIONS);
   var TOTAL = QUESTIONS.length;
   var GUMROAD_URL = 'https://noforcelab.gumroad.com/l/effortless-diet';
   var GUMROAD_FREE_URL = 'https://noforcelab.gumroad.com/l/free-starter';
 
   /* ---- analytics (GA4) ----
-     Paste the funnel's GA4 web-stream measurement ID below (the G-... value).
+     The funnel's GA4 web-stream measurement ID (the G-... value).
      While it still holds the placeholder, no script is loaded and no hit is sent. */
   var GA_ID = 'G-FV0WCYQ48Y';
 
   var TYPES = {
     restrict_rebound: {
       name: 'The Restrict-and-Rebound Pattern',
+      reason: 'You don’t break on Sunday. You’ve been on a rule since Monday, and a rule is a countdown.',
       lead: 'You know how to hold back — that isn’t the problem. The tighter the rule, the stronger the rebound.',
-      detail: 'Your answers cluster around swapping, shrinking, and postponing what you actually want to eat. That works for a while, and then the body answers back with cravings. The cycle restarts because the rule, not the signal, was doing the work.'
+      detail: 'Your answers cluster around swapping, shrinking, and postponing what you actually want to eat. That works for a while, and then the body answers back. The cycle restarts because the rule, not the signal, was doing the work.',
+      tonight: 'Eat one food you’ve been calling “bad” — sitting down, on a plate, with nothing planned to make up for it tomorrow.',
+      tonightWhy: 'With no forbidden list, there is nothing to break. That is Stage 0 of the method.'
     },
     stress_eat: {
       name: 'The Mood-First Pattern',
+      reason: 'You don’t break on Sunday because of food. You break because the week’s pressure finally has somewhere to land.',
       lead: 'Your eating follows your mood more closely than your hunger.',
-      detail: 'Comfort eating after a hard day isn’t a character flaw. It’s a signal that something upstream — stress, sleep, inflammation — is asking for attention before any menu can help.'
+      detail: 'Comfort eating after a hard day isn’t a character flaw. It’s a signal that something upstream — stress, sleep, or a day with no pause in it — is asking for attention before any menu can help.',
+      tonight: 'Before you reach for anything tonight, stop for ten seconds and name the moment: tired, angry, lonely, or hungry. Then decide.',
+      tonightWhy: 'Emotional eating starts at a moment of transition, not at hunger. Name the moment and a choice opens up.'
     },
     irregular: {
       name: 'The Out-of-Sync Pattern',
+      reason: 'You don’t lose control on Sunday. Your sleep and hunger signals have been out of step all week.',
       lead: 'Your body gets its signals at unpredictable hours.',
-      detail: 'Irregular sleep and a food-filled mind keep hunger and fullness from arriving on time. Restoring the rhythm usually matters more than changing what’s on the plate.'
+      detail: 'Irregular sleep and a food-filled mind keep hunger and fullness from arriving on time. Restoring the rhythm usually matters more than changing what’s on the plate.',
+      tonight: 'Set one wake-up time for tomorrow — and keep it the same on Saturday.',
+      tonightWhy: 'Getting up at the same hour every day, weekend included, sets the clock that decides when you get sleepy and hungry.'
     },
     night_reward: {
       name: 'The Late-Reward Pattern',
+      reason: 'You don’t lose control at night. Your day runs out — and food is the only thing left that is yours.',
       lead: 'The pressure of the day tends to land on the evening.',
-      detail: 'When the day is spent holding things together, food becomes the reward at the end of it. The fix is less about the fridge and more about what the day is missing.'
+      detail: 'When the day is spent holding things together for everyone else, food becomes the reward at the end of it. The fix is less about the fridge and more about what the day is missing.',
+      tonight: 'Tonight, eat in this order: something with broth or fat first, then the protein, then the vegetables, then the bread or rice. Same amount — only the order changes.',
+      tonightWhy: 'Nothing is taken off the plate. You just move the carbohydrate to the end.'
     },
     clear: {
       name: 'The Clear-Signal Pattern',
+      reason: 'Your signals are still clear. The work now is keeping them that way.',
       lead: 'Your answers show few of the restriction-and-rebound signals — and that is worth protecting.',
-      detail: 'The diet cycle has not taken hold the way it has for most readers. The 4-stage order is still the map, but your work is maintenance: keep the signals clear, and know what to do if a rule creeps back in.'
-    },
-    high_load: {
-      name: 'The High-Load Pattern',
-      lead: 'Your answers point less to food rules than to a full, fast-moving day.',
-      detail: 'Restriction is not the pattern here. The load sits on the tendency side — urgency, comparison, and decisions piling up. When the day runs at that speed, eating happens on autopilot. That is the place to start, not the fridge.'
+      detail: 'The diet cycle has not taken hold the way it has for most readers. The 4-stage order is still the map, but your work is maintenance: keep the signals clear, and know what to do if a rule creeps back in.',
+      tonight: 'Keep one thing steady tonight: eat in the order — protein and vegetables first, bread or rice last.',
+      tonightWhy: 'Nothing to fix yet. The order is the easiest thing to hold.'
     }
   };
 
   var state = { index: 0, answers: {}, busy: false };
 
-  /* ---- scoring (identical to coachingEstimate.ts) ---- */
-
-  function weeksFromPattern(n) { return n >= 11 ? 6 : n >= 6 ? 2 : 0; }
-  function weeksFromTendency(n) { return n >= 11 ? 16 : n >= 6 ? 8 : 0; }
-
-  function scorePattern(answers) {
-    var n = 0;
-    for (var i = 0; i < PATTERN_QUESTIONS.length; i++) {
-      var q = PATTERN_QUESTIONS[i];
-      if (q.scoreOn === 'yes' && answers[q.id] === 'yes') n += 1;
-    }
-    return n;
-  }
-
-  function scoreTendency(answers) {
-    var n = 0;
-    for (var i = 0; i < TENDENCY_QUESTIONS.length; i++) {
-      var q = TENDENCY_QUESTIONS[i];
-      if (q.scoreOn === 'yes' && answers[q.id] === 'yes') n += 1;
-      if (q.scoreOn === 'no' && answers[q.id] === 'no') n += 1;
-    }
-    return n;
-  }
+  /* ---- scoring ---- */
 
   function collectSafetyFlags(answers) {
     var flags = [];
-    for (var i = 0; i < QUESTIONS.length; i++) {
-      var q = QUESTIONS[i];
+    for (var i = 0; i < SAFETY_QUESTIONS.length; i++) {
+      var q = SAFETY_QUESTIONS[i];
       if (q.safetyFlag && answers[q.id] === 'yes') flags.push(q.safetyFlag);
     }
     return flags;
   }
 
-  function deriveTypeId(answers) {
-    function yes(id) { return answers[id] === 'yes' ? 1 : 0; }
-    var restrict = yes('f2') + yes('f4') + yes('f5') + yes('f6') + yes('f8') + yes('f9');
-    var stress = yes('f13') + yes('f3');
-    var irregular = yes('f12') + yes('f16');
-    var night = yes('f12') + yes('f13');
-    var ranked = [
-      { id: 'restrict_rebound', n: restrict },
-      { id: 'stress_eat', n: stress },
-      { id: 'irregular', n: irregular },
-      { id: 'night_reward', n: night }
-    ].sort(function (a, b) { return b.n - a.n; });
-    return ranked[0].id;
-  }
-
-  function buildEstimate(answers) {
-    var ps = scorePattern(answers);
-    var ts = scoreTendency(answers);
-    var pw = weeksFromPattern(ps);
-    var tw = weeksFromTendency(ts);
-    return {
-      patternScore: ps,
-      tendencyScore: ts,
-      patternWeeks: pw,
-      tendencyWeeks: tw,
-      focusWeeks: 1 + pw + tw,
-      safetyFlags: collectSafetyFlags(answers)
-    };
+  function evaluate(answers) {
+    function y(id) { return answers[id] === 'yes' ? 1 : 0; }
+    var restrict = y('f6') + y('f2') + y('f5');
+    var mood = y('f13') + y('f3');
+    var rhythm = y('f12') + y('f16');
+    var night = y('f12') + y('f13');
+    var signals = y('f16') + y('f6') + y('f2') + y('f5') + y('f13') + y('f3') + y('f12');
+    var typeId = 'clear';
+    if (signals > 0) {
+      var ranked = [
+        { id: 'restrict_rebound', n: restrict },
+        { id: 'stress_eat', n: mood },
+        { id: 'irregular', n: rhythm },
+        { id: 'night_reward', n: night }
+      ].sort(function (a, b) { return b.n - a.n; });
+      typeId = ranked[0].id;
+    }
+    return { typeId: typeId, signals: signals, safetyFlags: collectSafetyFlags(answers) };
   }
 
   /* ---- elements ---- */
@@ -201,22 +133,14 @@
     qText: $('q-text'),
     answers: $('answers'),
     resultTitle: $('result-title'),
+    resultPattern: $('result-pattern'),
     resultLead: $('result-lead'),
     resultDetail: $('result-detail'),
     safety: $('safety'),
     safetyCopy: $('safety-copy'),
-    patternScore: $('pattern-score'),
-    tendencyScore: $('tendency-score'),
-    patternBand: $('pattern-band'),
-    tendencyBand: $('tendency-band'),
-    patternBar: $('pattern-bar'),
-    tendencyBar: $('tendency-bar'),
-    patternWeeks: $('pattern-weeks'),
-    tendencyWeeks: $('tendency-weeks'),
-    focusWeeks: $('focus-weeks'),
-    focusUnit: $('focus-unit'),
-    chipPattern: $('chip-pattern'),
-    chipTendency: $('chip-tendency'),
+    tonight: $('tonight'),
+    tonightAction: $('tonight-action'),
+    tonightWhy: $('tonight-why'),
     retake: $('retake-btn'),
     cta: $('cta-link'),
     freeCta: $('free-cta-link'),
@@ -273,14 +197,15 @@
     var q = QUESTIONS[state.index];
     var isPattern = state.index < PATTERN_QUESTIONS.length;
 
-    els.part.textContent = isPattern ? 'Part 1 · Eating pattern' : 'Part 2 · Decision style';
-    els.qEyebrow.textContent = isPattern ? 'How you eat' : 'How you decide';
+    els.part.textContent = isPattern ? 'Part 1 · How you eat' : 'Part 2 · A quick check-in';
+    els.qEyebrow.textContent = isPattern ? 'How you eat' : 'A quick check-in';
     els.counter.textContent = pad(state.index + 1) + ' / ' + TOTAL;
     els.qText.textContent = q.prompt;
 
     var pct = ((state.index + 1) / TOTAL) * 100;
     els.progressFill.style.width = pct + '%';
     els.progress.setAttribute('aria-valuenow', String(state.index + 1));
+    els.progress.setAttribute('aria-valuemax', String(TOTAL));
 
     els.qBody.classList.remove('q-anim');
     // restart the entrance animation without forcing a layout read
@@ -325,7 +250,7 @@
         state.index += 1;
         renderQuestion();
       }
-    }, reduce ? 0 : 190);
+    }, reduce ? 0 : 140);
   }
 
   function goBack() {
@@ -339,17 +264,6 @@
   }
 
   /* ---- result ---- */
-
-  function band(score, axis) {
-    if (score >= 11) return 'Strong ' + axis + ' signals';
-    if (score >= 6) return 'Mixed ' + axis + ' signals';
-    return 'Few ' + axis + ' signals';
-  }
-
-  function weeksText(n) {
-    if (n === 0) return 'No added focus weeks';
-    return '≈ ' + n + ' focus ' + (n === 1 ? 'week' : 'weeks');
-  }
 
   function addSafetyParagraph(text) {
     var p = document.createElement('p');
@@ -373,33 +287,20 @@
   }
 
   function finish() {
-    var est = buildEstimate(state.answers);
-    var typeId;
-    if (est.patternScore >= 6) typeId = deriveTypeId(state.answers);
-    else typeId = est.tendencyScore >= 8 ? 'high_load' : 'clear';
-    var type = TYPES[typeId];
+    var res = evaluate(state.answers);
+    var type = TYPES[res.typeId];
 
-    els.resultTitle.textContent = type.name;
+    els.resultTitle.textContent = type.reason;
+    els.resultPattern.textContent = type.name;
     els.resultLead.textContent = type.lead;
     els.resultDetail.textContent = type.detail;
+    els.tonightAction.textContent = type.tonight;
+    els.tonightWhy.textContent = type.tonightWhy;
 
-    els.patternScore.textContent = String(est.patternScore);
-    els.tendencyScore.textContent = String(est.tendencyScore);
-    els.patternBand.textContent = band(est.patternScore, 'pattern');
-    els.tendencyBand.textContent = band(est.tendencyScore, 'tendency');
+    renderSafety(res.safetyFlags);
+    // On the safety result the page stays gentle: no food challenge, no buy bar.
+    if (els.tonight) els.tonight.hidden = res.safetyFlags.length > 0;
 
-    els.patternBar.style.width = (est.patternScore / 15) * 100 + '%';
-    els.tendencyBar.style.width = (est.tendencyScore / 15) * 100 + '%';
-
-    els.patternWeeks.textContent = weeksText(est.patternWeeks);
-    els.tendencyWeeks.textContent = weeksText(est.tendencyWeeks);
-
-    els.focusWeeks.textContent = String(est.focusWeeks);
-    els.focusUnit.textContent = est.focusWeeks === 1 ? 'week' : 'weeks';
-    els.chipPattern.textContent = 'Pattern · +' + est.patternWeeks;
-    els.chipTendency.textContent = 'Tendency · +' + est.tendencyWeeks;
-
-    renderSafety(est.safetyFlags);
     els.cta.setAttribute('href', GUMROAD_URL);
     if (els.freeCta) els.freeCta.setAttribute('href', GUMROAD_FREE_URL);
     if (els.barLink) els.barLink.setAttribute('href', GUMROAD_URL);
@@ -407,10 +308,9 @@
     show('result');
 
     gaEvent('quiz_complete', {
-      pattern_score: est.patternScore,
-      tendency_score: est.tendencyScore,
-      result_type: typeId,
-      focus_weeks: est.focusWeeks
+      result_type: res.typeId,
+      signal_count: res.signals,
+      safety_flag: res.safetyFlags.length ? 'yes' : 'no'
     });
   }
 
