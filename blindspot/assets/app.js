@@ -7,6 +7,11 @@
           /blindspot/?q=muscle-drain   → the quiz with that slug
           unknown or missing ?q         → falls back to the default quiz
 
+   Two result modes, per quiz:
+     default (no resultMode)  options[].type → archetype tally, result = archetypes[type]
+     resultMode: "score"      options[].correct → count right answers, result = quiz.results[score]
+                              (quiz-level labels whyLabel / tomorrowLabel / ctaTitle / ctaBody / ctaBridge override ui)
+
    GA4 events (measurement ID below):
      blindspot_start     { quiz, entry }
      blindspot_complete  { quiz, result_type, answers }
@@ -131,12 +136,20 @@
       if (!quiz.title || !quiz.headline || !Array.isArray(quiz.questions) || !quiz.questions.length) {
         throw new Error('incomplete quiz: ' + slug);
       }
+      var isScore = quiz.resultMode === 'score';
+      if (isScore && (!quiz.results || typeof quiz.results !== 'object')) throw new Error('no results: ' + slug);
       quiz.questions.forEach(function (q) {
         if (!q.prompt || !Array.isArray(q.options) || !q.options.length) throw new Error('bad question in ' + slug);
         q.options.forEach(function (o) {
-          if (!o.label || !data.archetypes[o.type]) throw new Error('bad option type in ' + slug);
+          if (!o.label) throw new Error('bad option in ' + slug);
+          if (isScore) {
+            if (typeof o.correct !== 'boolean') throw new Error('bad option correct in ' + slug);
+          } else if (!data.archetypes[o.type]) {
+            throw new Error('bad option type in ' + slug);
+          }
         });
       });
+      if (isScore) return;
       var tb = Array.isArray(quiz.tieBreak) ? quiz.tieBreak : [];
       Object.keys(data.archetypes).forEach(function (type) {
         if (tb.indexOf(type) === -1) tb.push(type);
@@ -348,16 +361,28 @@
     var data = state.data;
     var ui = data.ui || {};
     var cta = data.cta || {};
-    var scores = tally();
-    var typeId = pickType(scores);
-    var type = data.archetypes[typeId];
+    var typeId;
+    var type;
+    if (state.quiz.resultMode === 'score') {
+      var correct = 0;
+      state.quiz.questions.forEach(function (q, i) {
+        var opt = q.options[state.answers[i]];
+        if (opt && opt.correct) correct += 1;
+      });
+      typeId = 'score_' + correct;
+      type = state.quiz.results[String(correct)] || state.quiz.results[String(0)];
+    } else {
+      var scores = tally();
+      typeId = pickType(scores);
+      type = data.archetypes[typeId];
+    }
 
     state.resultType = typeId;
 
     setText(els.resultEyebrow, state.quiz.resultEyebrow || ui.resultEyebrow || 'Your blind spot');
     els.resultPattern.textContent = type.name;
     els.resultTitle.textContent = type.reason;
-    setText(els.whyLabel, ui.whyLabel || 'What’s actually happening');
+    setText(els.whyLabel, state.quiz.whyLabel || ui.whyLabel || 'What’s actually happening');
     els.resultWhy.textContent = '';
     (type.why || []).forEach(function (text) {
       var p = document.createElement('p');
@@ -366,14 +391,14 @@
       els.resultWhy.appendChild(p);
     });
 
-    setText(els.tomorrowLabel, ui.tomorrowLabel || 'Tomorrow · try this once');
+    setText(els.tomorrowLabel, state.quiz.tomorrowLabel || ui.tomorrowLabel || 'Tomorrow · try this once');
     els.tomorrowAction.textContent = type.tomorrow;
     els.tomorrowWhy.textContent = type.tomorrowWhy;
-    setText(els.bridge, ui.ctaBridge || '');
+    setText(els.bridge, state.quiz.ctaBridge || ui.ctaBridge || '');
 
-    setText(els.ctaEyebrow, ui.ctaEyebrow || 'Next step');
-    setText(els.ctaTitle, ui.ctaTitle || 'Want the full map?');
-    setText(els.ctaBody, ui.ctaBody || '');
+    setText(els.ctaEyebrow, state.quiz.ctaEyebrow || ui.ctaEyebrow || 'Next step');
+    setText(els.ctaTitle, state.quiz.ctaTitle || ui.ctaTitle || 'Want the full map?');
+    setText(els.ctaBody, state.quiz.ctaBody || ui.ctaBody || '');
     setText(els.ctaNote, ui.precisionNote || '');
 
     setCtaLink(els.ctaPrecision, cta.precision, 'Take the 10-question precision read →');
