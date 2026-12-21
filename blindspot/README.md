@@ -8,6 +8,7 @@ https://joyboxya-dot.github.io/noforcelab-funnel/blindspot/                  →
 https://joyboxya-dot.github.io/noforcelab-funnel/blindspot/?q=muscle-drain   → "Eating less — and nothing's moving?"
 https://joyboxya-dot.github.io/noforcelab-funnel/blindspot/?q=macro-trap     → "Hitting your macros — and still wiped out?"
 https://joyboxya-dot.github.io/noforcelab-funnel/blindspot/?q=3pm-crash      → "That 3 p.m. crash isn't a willpower problem"
+https://joyboxya-dot.github.io/noforcelab-funnel/blindspot/?q=myth-or-fact   → "3 food myths almost everyone still believes" (Myth or Fact, score mode)
 ```
 
 An unknown or missing `?q=` falls back to `defaultQuiz` — no dead links.
@@ -56,10 +57,17 @@ To add a new archetype, add its key to `"archetypes"` and include it in every qu
 
 ## Scoring
 
-- Each answer adds `question.weight × option.weight` (default 1) to its archetype.
-- Highest total wins; ties go to the first key in the quiz's `tieBreak`.
-- The first question option in each quiz is the quiz's own archetype, so an all-first-option
-  run returns it.
+- **Archetype mode (default)** — each answer adds `question.weight × option.weight`
+  (default 1) to its archetype. Highest total wins; ties go to the first key in the quiz's
+  `tieBreak`. The first question option in each quiz is the quiz's own archetype, so an
+  all-first-option run returns it.
+- **Score mode (`"resultMode": "score"`)** — for Myth or Fact / True–False quizzes. Each
+  option has `"correct": true | false` (no `type`), the score is the number of correct
+  answers, and the result is read from the quiz's own `"results": { "0": {...}, "1": {...}, ... }`
+  (same fields as an archetype: `name`, `reason`, `why[]`, `tomorrow`, `tomorrowWhy`).
+  GA4 `result_type` is `score_<n>`. A score-mode quiz may also override the shared `ui`
+  labels per quiz: `whyLabel`, `tomorrowLabel`, `ctaEyebrow`, `ctaTitle`, `ctaBody`, `ctaBridge`.
+  Example: `?q=myth-or-fact` (3 questions, results 0–3).
 
 ## Result CTA
 
@@ -101,7 +109,9 @@ python3 -m http.server 8000
 `/workspace/tmp/blindspot-test/test_blindspot.py` serves the repo root, walks every quiz and
 every archetype at 390×844 and 360×740, checks button heights (≥48 px), viewport fit, CTA
 hrefs, the URL slug fallback, and the GA4 `dataLayer` events. `live_verify.py` repeats the
-check against the GitHub Pages URL.
+check against the GitHub Pages URL. `test_blindspot_1221.py` adds the score-mode quiz
+(`myth-or-fact`): all 8 answer combinations → expected `results[n]`, label overrides, CTA
+events, and viewport fit (skips score-mode quizzes in the archetype walk).
 
 ## Copy guardrails
 
