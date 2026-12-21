@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Why you still feel stuck even when you’re trying — NoForceLab</title>
+<meta name="description" content="A 5-question check on energy, meals, and routine habits. In about 25 seconds, see the hidden brake underneath — and one thing to try tomorrow." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="NoForceLab" />
+<meta property="og:url" content="https://joyboxya-dot.github.io/noforcelab-funnel/blindspot/" />
+<meta property="og:title" content="Why you still feel stuck even when you’re trying — NoForceLab" />
+<meta property="og:description" content="A 5-question check on energy, meals, and routine habits. In about 25 seconds, see the hidden brake underneath — and one thing to try tomorrow." />
+<meta property="og:image" content="https://joyboxya-dot.github.io/noforcelab-funnel/assets/og-cover.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="Effortless Diet — NoForceLab" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Why you still feel stuck even when you’re trying — NoForceLab" />
+<meta name="twitter:description" content="A 5-question check on energy, meals, and routine habits. In about 25 seconds, see the hidden brake underneath — and one thing to try tomorrow." />
+<meta name="twitter:image" content="https://joyboxya-dot.github.io/noforcelab-funnel/assets/og-cover.jpg" />
+<meta name="twitter:image:alt" content="Effortless Diet — NoForceLab" />
+<meta name="theme-color" content="#0D4F4E" />
+<link rel="icon" href="../assets/emblem.svg" type="image/svg+xml" />
+<link rel="preload" href="assets/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/PlayfairDisplay-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/fonts.css" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ LOADING ============ -->
+  <section class="screen is-active" id="screen-loading" aria-live="polite">
+    <div class="load-box">
+      <span class="wordmark">NoForceLab</span>
+      <p class="load-text" id="loading-text">Loading your check…</p>
+    </div>
+  </section>
+
+  <!-- ============ ERROR ============ -->
+  <section class="screen" id="screen-error" aria-labelledby="error-title">
+    <div class="load-box">
+      <span class="wordmark">NoForceLab</span>
+      <h1 class="error-title" id="error-title">This check didn’t load</h1>
+      <p class="error-body" id="error-body">Refresh the page to try again.</p>
+      <button class="btn btn-primary error-btn" id="retry-btn" type="button">Refresh</button>
+    </div>
+  </section>
+
+  <!-- ============ INTRO ============ -->
+  <section class="screen" id="screen-intro" aria-labelledby="intro-title">
+    <div class="intro-top">
+      <span class="wordmark">NoForceLab</span>
+      <span class="edition" id="intro-edition">Self-check</span>
+    </div>
+    <div class="rule"></div>
+
+    <div class="intro">
+      <p class="eyebrow" id="intro-eyebrow"></p>
+      <h1 id="intro-title"></h1>
+      <p class="intro-lead" id="intro-lead"></p>
+    </div>
+
+    <div class="intro-foot">
+      <button class="btn btn-primary" id="start-btn" type="button">
+        <span id="start-label">Start the check</span>
+        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+      <p class="micro" id="intro-micro"></p>
+      <p class="micro micro-soft">A reflection, not a medical diagnosis.</p>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="screen" id="screen-quiz" aria-label="Questions">
+    <header class="quiz-top">
+      <div class="quiz-row">
+        <button class="icon-btn" id="back-btn" type="button" aria-label="Previous question">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="counter" id="counter">01 / 04</span>
+        <span class="part" id="quiz-label"></span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Question progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="progress">
+        <span id="progress-fill"></span>
+      </div>
+    </header>
+
+    <div class="q-body" id="q-body">
+      <h2 class="q-text" id="q-text" aria-live="polite"></h2>
+    </div>
+
+    <div class="answers" id="answers"></div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="screen-result" aria-labelledby="result-title">
+    <div class="result-top">
+      <span class="wordmark">NoForceLab</span>
+      <button class="link-btn" id="retake-btn" type="button">Retake</button>
+    </div>
+
+    <div class="result-head">
+      <p class="eyebrow" id="result-eyebrow">Your blind spot</p>
+      <p class="pattern-name" id="result-pattern"></p>
+      <h2 class="result-title" id="result-title"></h2>
+    </div>
+
+    <div class="why-card">
+      <p class="section-label" id="why-label">What’s actually happening</p>
+      <div id="result-why"></div>
+    </div>
+
+    <div class="tonight">
+      <p class="tonight-label" id="tomorrow-label">Tomorrow · try this once</p>
+      <p class="tonight-action" id="tomorrow-action"></p>
+      <p class="tonight-why" id="tomorrow-why"></p>
+    </div>
+
+    <p class="bridge" id="result-bridge"></p>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="cta-grid">
+        <div>
+          <p class="cta-eyebrow" id="cta-eyebrow">Next step</p>
+          <h3 id="cta-title">Want the full map?</h3>
+          <p class="cta-body" id="cta-body"></p>
+        </div>
+        <img src="assets/cover.jpg" alt="Effortless Diet book cover" width="72" height="108" loading="lazy" />
+      </div>
+      <div class="cta-actions">
+        <a class="cta-btn" id="cta-precision" href="#" data-cta="precision">Take the 10-question precision read &rarr;</a>
+        <p class="cta-note" id="cta-note"></p>
+        <a class="cta-btn cta-btn-ghost" id="cta-free" href="#" data-cta="free">Get the Free 10-Page Starter Guide ($0)</a>
+        <a class="cta-link" id="cta-book" href="#" data-cta="book">Or go straight to the full guide</a>
+      </div>
+    </section>
+
+    <p class="legal" id="legal"></p>
+    <p class="legal legal-safety" id="safety"></p>
+
+    <footer class="footer">
+      <span id="footer-note">&copy; 2026 NoForceLab</span>
+      <a id="footer-email" href="mailto:noforcelab@gmail.com">noforcelab@gmail.com</a>
+    </footer>
+  </section>
+
+  <noscript><p class="noscript">This check needs JavaScript to run.</p></noscript>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

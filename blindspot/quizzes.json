@@ -1,0 +1,551 @@
+{
+  "version": 1,
+  "updated": "2026-12-20",
+  "defaultQuiz": "blindspot",
+  "ui": {
+    "loading": "Loading your check…",
+    "errorTitle": "This check didn’t load",
+    "errorBody": "Refresh the page to try again.",
+    "retryLabel": "Refresh",
+    "backLabel": "Previous question",
+    "backToStartLabel": "Back to start",
+    "retakeLabel": "Retake",
+    "resultEyebrow": "Your blind spot",
+    "whyLabel": "What’s actually happening",
+    "tomorrowLabel": "Tomorrow · try this once",
+    "ctaEyebrow": "Next step",
+    "ctaTitle": "Want the full map?",
+    "ctaBody": "The 10-question precision read takes the same idea one layer deeper. Or start with the free 10-page starter guide.",
+    "precisionNote": "About 30 seconds · free · no sign-up",
+    "ctaBridge": "That’s the blind spot. If you want the next layer — where your answers sit in the four-stage order — it’s right here.",
+    "legal": "NoForceLab is educational and is not medical advice, diagnosis, or treatment. If you are pregnant or nursing, under 18, living with a medical condition, or taking medication, talk with your doctor before changing how you eat. Individual results vary.",
+    "safety": "If food or how you feel about your body is making things hard right now: in the US, call or text 988, or reach the National Alliance for Eating Disorders helpline at 1-866-662-1235 (Mon–Fri, 9am–7pm ET).",
+    "footerNote": "© 2026 NoForceLab",
+    "footerEmail": "noforcelab@gmail.com"
+  },
+  "cta": {
+    "precision": {
+      "url": "https://joyboxya-dot.github.io/noforcelab-funnel/?utm_source=blindspot_quiz",
+      "label": "Take the 10-question precision read"
+    },
+    "free": {
+      "url": "https://noforcelab.gumroad.com/l/free-starter",
+      "label": "Get the Free 10-Page Starter Guide ($0)"
+    },
+    "book": {
+      "url": "https://noforcelab.gumroad.com/l/effortless-diet",
+      "label": "Or go straight to the full guide — $29 →"
+    }
+  },
+  "archetypes": {
+    "muscle_drain": {
+      "name": "The Muscle-Drain Cutter",
+      "reason": "The scale moved at first. Then it stopped — because a hard cut can take muscle with the fat.",
+      "why": [
+        "When you cut food hard, your body reads it as scarcity. It turns down the background work — body heat, small movement, hormone signals — and it can break down muscle to make up the difference. Muscle is the tissue that burns energy at rest.",
+        "That’s why the first days look like proof and then the scale stalls: you’re eating the same small amount with less engine. By evening, hunger is louder than any rule."
+      ],
+      "tomorrow": "Eat one real breakfast with a palm-sized serving of protein — eggs, Greek yogurt, tofu, or last night’s chicken — and don’t skip lunch to make up for it.",
+      "tomorrowWhy": "Protein early in the day steadies the evening hunger that usually breaks a cut."
+    },
+    "macro_trap": {
+      "name": "The Micronutrient-Empty Macro Tracker",
+      "reason": "You hit your protein, carbs, and fat — but macros don’t count the vitamins and minerals that turn food into energy.",
+      "why": [
+        "Protein, carbs, and fat are only three numbers. The foods that hit them can be the same five things every day, and that can leave magnesium, potassium, iron, B vitamins, and zinc short. You feel full and tired at the same time.",
+        "Plants and variety feed your gut and your mineral stores. When they’re thin, energy, sleep, skin, and hair often show it before the scale does."
+      ],
+      "tomorrow": "Add one new color to your next plate — a handful of greens, berries, a red pepper, some nuts or seeds — on top of what you already eat.",
+      "tomorrowWhy": "One new color adds the minerals and plant compounds the tracker doesn’t list."
+    },
+    "crash_loop": {
+      "name": "The 3 PM Crash & Cortisol Loop",
+      "reason": "The 3 p.m. slump is usually a blood-sugar and sleep pattern — not a willpower problem.",
+      "why": [
+        "A light breakfast or a carb-heavy lunch sends blood sugar up fast and down fast. The drop lands mid-afternoon as fog, irritability, and a sugar craving. Coffee on an empty tank pushes the same loop later into the evening.",
+        "Add short sleep or ongoing stress and cortisol stays high: you wake up tired, feel wired at night, and reach for quick energy by 3. One bad night sets up the next afternoon."
+      ],
+      "tomorrow": "Eat breakfast within an hour of waking — protein plus something with fat — and pair the afternoon coffee with a snack that has protein and fiber.",
+      "tomorrowWhy": "A steadier morning makes the 3 p.m. drop shallower."
+    },
+    "all_or_nothing": {
+      "name": "The All-or-Nothing Resetter",
+      "reason": "Nothing is wrong with your body. Your plan is built like a test you can fail — and one slip turns the whole day into a zero.",
+      "why": [
+        "When a plan says cut this, skip that, eat only between these hours, any normal meal becomes a broken rule. Once the day feels broken, the brain stops trying, and the restart moves to Monday.",
+        "That isn’t a discipline problem. It’s rule design: a plan with no room for an ordinary human day breaks every couple of weeks."
+      ],
+      "tomorrow": "When something doesn’t go to plan, make the next choice a normal one — no punishment, and no waiting until Monday to start over.",
+      "tomorrowWhy": "A plan that can absorb one messy meal is the only kind that lasts."
+    }
+  },
+  "quizzes": {
+    "blindspot": {
+      "title": "Why you still feel stuck even when you’re trying — NoForceLab",
+      "description": "A 5-question check on energy, meals, and routine habits. In about 25 seconds, see the hidden brake underneath — and one thing to try tomorrow.",
+      "edition": "Self-check",
+      "eyebrow": "The blind-spot read",
+      "headline": "Why you still feel stuck even when you’re trying",
+      "lead": "Five quick questions about energy, meals, and the shape of your week. In about 25 seconds you’ll see the hidden brake underneath — and one thing to try tomorrow.",
+      "startLabel": "Start the check",
+      "micro": "5 questions · about 25 seconds · no sign-up",
+      "resultEyebrow": "Your blind spot",
+      "tieBreak": [
+        "muscle_drain",
+        "macro_trap",
+        "crash_loop",
+        "all_or_nothing"
+      ],
+      "questions": [
+        {
+          "id": "b1",
+          "prompt": "On a normal Wednesday, which moment sounds most like your week?",
+          "weight": 1,
+          "options": [
+            {
+              "label": "Skipping lunch to make up for last night.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "Hitting your protein number and still feeling drained.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "A 3 p.m. slump that only sugar or coffee fixes.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "Waiting for Monday to start over.",
+              "type": "all_or_nothing"
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "prompt": "What usually happens after you slip once?",
+          "weight": 1,
+          "options": [
+            {
+              "label": "I cut harder the next day.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "I log it, adjust my numbers, and keep going.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "By evening I’m too tired to care.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "The day — or the week — feels ruined.",
+              "type": "all_or_nothing"
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "prompt": "Which sounds most like your mornings?",
+          "weight": 1,
+          "options": [
+            {
+              "label": "Coffee only. I don’t eat until later.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "The same “healthy” breakfast, every day.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "I wake up tired, no matter how long I slept.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "I start strong — until something isn’t perfect.",
+              "type": "all_or_nothing"
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "prompt": "What shows up after a few weeks of trying hard?",
+          "weight": 2,
+          "options": [
+            {
+              "label": "I’m lighter, but softer — always cold and weak.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "Flat energy, dull skin, hungry even after eating.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "Bad sleep and carb cravings late at night.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "Two great weeks, then I’m gone from my own plan.",
+              "type": "all_or_nothing"
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "prompt": "Which sentence would you most likely say out loud?",
+          "weight": 2,
+          "options": [
+            {
+              "label": "I just need to eat less.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "I eat pretty clean. Why isn’t my body responding?",
+              "type": "macro_trap"
+            },
+            {
+              "label": "I’m exhausted, wired, and can’t fall asleep.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "I’m either 100% on or 100% off.",
+              "type": "all_or_nothing"
+            }
+          ]
+        }
+      ]
+    },
+    "muscle-drain": {
+      "title": "Eating less — and nothing’s moving? — NoForceLab",
+      "description": "A 4-question check for people who are already eating less. In about 20 seconds, see what your body may be running on — and one thing to try tomorrow.",
+      "edition": "Under-eating check",
+      "eyebrow": "The under-eating check",
+      "headline": "Eating less — and nothing’s moving?",
+      "lead": "Four quick questions for people who are already cutting back. About 20 seconds. You’ll see what your body may be running on instead — and what to try tomorrow.",
+      "startLabel": "Start the check",
+      "micro": "4 questions · about 20 seconds · no sign-up",
+      "resultEyebrow": "Your blind spot",
+      "tieBreak": [
+        "muscle_drain",
+        "macro_trap",
+        "crash_loop",
+        "all_or_nothing"
+      ],
+      "questions": [
+        {
+          "id": "m1",
+          "prompt": "What does a “good” day look like since you started cutting back?",
+          "weight": 1,
+          "options": [
+            {
+              "label": "Coffee for breakfast, a small lunch, nothing after 7.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "Three meals that hit my protein and macros.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "Whatever I can grab — I’m too tired to plan.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "Perfect for ten days, then a full restart.",
+              "type": "all_or_nothing"
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "prompt": "How does your body feel by late afternoon?",
+          "weight": 1,
+          "options": [
+            {
+              "label": "Cold, lightheaded, and always thinking about food.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "Full but flat — like food isn’t turning into energy.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "A brick wall around 3, then I need sugar.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "Fine on a streak — one slip and I’m done.",
+              "type": "all_or_nothing"
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "prompt": "After a few weeks, what do you notice?",
+          "weight": 1,
+          "options": [
+            {
+              "label": "Smaller, but softer. Arms and legs feel weak.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "Puffy, dull, or breaking out — no matter the macros.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "Bloated after lunch, wired at midnight.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "I don’t get that far. I usually quit before then.",
+              "type": "all_or_nothing"
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "prompt": "Which thought shows up most often?",
+          "weight": 2,
+          "options": [
+            {
+              "label": "If I just eat less, it has to work.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "I’m eating the right foods. Why isn’t my body responding?",
+              "type": "macro_trap"
+            },
+            {
+              "label": "I’m so tired I can’t think straight.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "I was doing so well until I ruined it.",
+              "type": "all_or_nothing"
+            }
+          ]
+        }
+      ]
+    },
+    "macro-trap": {
+      "title": "Hitting your macros — and still wiped out? — NoForceLab",
+      "description": "A 4-question check for people who already track protein, carbs, and fat. In about 20 seconds, see what the numbers don’t show — and what to change tomorrow.",
+      "edition": "Nutrient-gap check",
+      "eyebrow": "The nutrient-gap check",
+      "headline": "Hitting your macros — and still wiped out?",
+      "lead": "Four quick questions for people who already track protein, carbs, and fat. About 20 seconds. You’ll see what the numbers don’t show — and what to change tomorrow.",
+      "startLabel": "Start the check",
+      "micro": "4 questions · about 20 seconds · no sign-up",
+      "resultEyebrow": "Your blind spot",
+      "tieBreak": [
+        "macro_trap",
+        "muscle_drain",
+        "crash_loop",
+        "all_or_nothing"
+      ],
+      "questions": [
+        {
+          "id": "t1",
+          "prompt": "What does your food look like on a typical day?",
+          "weight": 1,
+          "options": [
+            {
+              "label": "Same protein, same salad, same chicken — every day.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "Small portions — as few as I can get away with.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "Coffee to start, whatever’s quick, sugar by 3 p.m.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "Great for a week or two, then I quit.",
+              "type": "all_or_nothing"
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "prompt": "You hit your protein and calorie targets. How do you feel?",
+          "weight": 1,
+          "options": [
+            {
+              "label": "Full but drained. The energy isn’t there.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "Starving all day — I just ignore it.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "Wired and tired at the same time.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "Smug until I miss one day and it’s over.",
+              "type": "all_or_nothing"
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "prompt": "Which of these has been true lately?",
+          "weight": 1,
+          "options": [
+            {
+              "label": "Dry skin, thinning hair, or brittle nails.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "Cold hands and feet. I’m always tired.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "I can’t fall asleep, then wake up at 2 a.m.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "I keep making “next week” plans.",
+              "type": "all_or_nothing"
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "prompt": "What do you say when someone asks why you’re not seeing results?",
+          "weight": 2,
+          "options": [
+            {
+              "label": "I’m eating healthy. I don’t understand it.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "I’m just not eating very much.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "I’m exhausted. I don’t know how I used to do this.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "I’m waiting for Monday to start over.",
+              "type": "all_or_nothing"
+            }
+          ]
+        }
+      ]
+    },
+    "3pm-crash": {
+      "title": "That 3 p.m. crash isn’t a willpower problem — NoForceLab",
+      "description": "A 4-question check on your afternoon, sleep, and what you reach for at 3. About 20 seconds. See where the crash starts — and one thing to try tomorrow morning.",
+      "edition": "3 p.m. crash check",
+      "eyebrow": "The 3 p.m. crash check",
+      "headline": "That 3 p.m. crash isn’t a willpower problem",
+      "lead": "Four quick questions about your afternoon, sleep, and what you reach for at 3. About 20 seconds. You’ll see where the crash starts — and one thing to try tomorrow morning.",
+      "startLabel": "Start the check",
+      "micro": "4 questions · about 20 seconds · no sign-up",
+      "resultEyebrow": "Your blind spot",
+      "tieBreak": [
+        "crash_loop",
+        "macro_trap",
+        "muscle_drain",
+        "all_or_nothing"
+      ],
+      "questions": [
+        {
+          "id": "c1",
+          "prompt": "What does 3 p.m. look like most weekdays?",
+          "weight": 1,
+          "options": [
+            {
+              "label": "Foggy, shaky, hunting for sugar or coffee.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "Not hungry — just too tired to think.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "Fine. I skip lunch to save the calories.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "By 3 I’ve usually already ruined the day.",
+              "type": "all_or_nothing"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "prompt": "How did you sleep this week?",
+          "weight": 1,
+          "options": [
+            {
+              "label": "Bedtime is all over the place; I wake up tired.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "Okay — but I still wake up drained.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "I go to bed hungry.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "Fine on good days; I’m usually waiting for a reset.",
+              "type": "all_or_nothing"
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "prompt": "What did you eat for breakfast or lunch today?",
+          "weight": 1,
+          "options": [
+            {
+              "label": "Nothing yet — just coffee.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "Something “healthy” and balanced, same as always.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "Carbs and coffee — then a bigger crash.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "Didn’t eat. I already cut the day short.",
+              "type": "all_or_nothing"
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "prompt": "What do you tell yourself when the craving hits at 3?",
+          "weight": 2,
+          "options": [
+            {
+              "label": "I just need more self-discipline.",
+              "type": "crash_loop"
+            },
+            {
+              "label": "I’m eating well. This makes no sense.",
+              "type": "macro_trap"
+            },
+            {
+              "label": "I’ll skip dinner to make up for it.",
+              "type": "muscle_drain"
+            },
+            {
+              "label": "I’ve already blown it.",
+              "type": "all_or_nothing"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

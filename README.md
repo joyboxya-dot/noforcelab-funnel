@@ -63,3 +63,9 @@ Result logic (`evaluate()` in `assets/app.js`):
 ## Tested
 
 Chromium headless at 390×844 and 360×740 (mobile, touch): intro fits the viewport without scroll; every one of the 5 result types + safety path + all-“Not sure” path walks end-to-end; 0 console errors; no horizontal overflow; sticky bar shown on result, hidden with the CTA card in view, hidden on the safety result; dataLayer receives `quiz_start`, `quiz_complete`, and `gumroad_click` with `cta_position` `sticky`/`inline`.
+
+## Blindspot micro-quiz engine (`/blindspot/`)
+
+A separate, JSON-driven micro-quiz front door lives in `blindspot/` (`/blindspot/?q=slug`).
+The files above are unchanged by it. To add a thread-matched quiz, edit
+`blindspot/quizzes.json` only — see `blindspot/README.md`.
