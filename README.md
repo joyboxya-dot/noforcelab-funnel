@@ -70,10 +70,15 @@ A separate, JSON-driven micro-quiz front door lives in `blindspot/` (`/blindspot
 The files above are unchanged by it. To add a thread-matched quiz, edit
 `blindspot/quizzes.json` only — see `blindspot/README.md`.
 
-## Plateau Check (`/plateau/`)
+## Plateau Check (`/plateau/ko/` · `/plateau/en/`)
 
-A standalone KO/EN 1-minute plateau self-check (`plateau/index.html`): 7 questions + 1 safety
-check-in → #1 cause report, timing exceptions, one 48-hour action, planned pricing (no
-payment), and the book CTA. Shares `assets/fonts.css`, `assets/emblem.svg` and
-`assets/cover.jpg`; scoring and copy live in `plateau/assets/app.js`. Logic doc:
-`athq/pickle/plateau-logic-2026-12-21.md`. The root funnel and blindspot files are unchanged.
+A standalone 1-minute plateau self-check, split into two fully separate pages (v2, 2026-12-21):
+`/plateau/ko/` is Korean only / KRW only (₩4,900 single, ₩14,900 5-pack) and `/plateau/en/` is
+English only / USD only ($4.99 single, $14.99 5-check pack, then the $29 Effortless Diet upsell).
+`/plateau/` redirects by browser language (`?lang=ko|en` forces a side). 7 questions + 1 safety
+check-in → verdict hero (#1 cause + what to stop today) → "what you already know" + "the twist
+nobody tells you" → timing exceptions → 48-hour actions → offer. `?mode=paywall` previews a locked
+report (title visible, detail blurred, unlock CTA). Shares `assets/fonts.css`, `assets/emblem.svg`,
+`assets/cover.jpg`; copy and scoring live in `plateau/ko/app.js` and `plateau/en/app.js`.
+Details: `plateau/README.md`. Logic doc: `athq/pickle/plateau-logic-2026-12-21.md`.
+The root funnel and blindspot files are unchanged.
