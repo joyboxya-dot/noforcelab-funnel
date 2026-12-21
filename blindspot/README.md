@@ -39,6 +39,9 @@ No build step, no framework, no cookies.
    - Options are rendered in order; 3–4 options × 3–5 questions is the sweet spot
      (about 20–30 seconds).
    - `tieBreak` lists the archetype keys in priority order when scores are equal.
+   - Optional `peek`: up to 3 rows of `{ "b": "headline", "i": "one line" }` shown on the intro
+     as "What you walk away with". The heading and tag come from `ui.peekHead` / `ui.peekTag`
+     (quiz-level `peekHead` / `peekTag` override them). Without `peek` the block stays hidden.
 4. Commit and push. GitHub Pages serves the new `?q=` link in about a minute. No new page,
    no HTML edit.
 

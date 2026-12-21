@@ -1,4 +1,4 @@
-# NoForceLab — 60-Second Pattern Read
+# NoForceLab — 30-Second Pattern Read
 
 A static, dependency-free landing funnel for the NoForceLab US edition. Three screens:
 intro → 10-question pattern read (about 30 seconds) → result with one plain reason,
@@ -31,6 +31,8 @@ python3 -m http.server 8000
 
 ## Where to change things
 
+- **Intro copy and the "what you walk away with" preview** — the `.intro` block in `index.html`
+  (`.getbox` lists the three things the reader gets; styles in `assets/styles.css`).
 - **Gumroad link** — `assets/app.js` (`GUMROAD_URL` and `GUMROAD_FREE_URL`) and the `href`s on `#cta-link` / `#free-cta-link` in `index.html`.
 - **Price / page count / product copy** — the `.cta` block in `index.html` (the free starter button lives in `.cta-alt`). The sticky buy bar is `#buybar` at the end of `index.html`.
 - **Questions** — `PATTERN_QUESTIONS` (7 items) and `SAFETY_QUESTIONS` (3 items) in `assets/app.js`. Keep every `safetyFlag` item to preserve the crisis-screen trigger.

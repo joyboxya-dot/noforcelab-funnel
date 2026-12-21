@@ -179,6 +179,10 @@
     introEyebrow: $('intro-eyebrow'),
     introTitle: $('intro-title'),
     introLead: $('intro-lead'),
+    introPeek: $('intro-peek'),
+    introPeekHead: $('intro-peek-head'),
+    introPeekTag: $('intro-peek-tag'),
+    introPeekList: $('intro-peek-list'),
     introMicro: $('intro-micro'),
     startLabel: $('start-label'),
     start: $('start-btn'),
@@ -220,6 +224,43 @@
 
   /* ---- intro ---- */
 
+  /* What you walk away with: optional quiz.peek = [{ b: title, i: line }] or strings.
+     Quiz-level peekHead / peekTag override the shared ui defaults. */
+  function renderPeek(quiz, ui) {
+    if (!els.introPeek || !els.introPeekList) return;
+    var items = Array.isArray(quiz.peek) ? quiz.peek : [];
+    els.introPeekList.textContent = '';
+    if (!items.length) { els.introPeek.hidden = true; return; }
+    setText(els.introPeekHead, quiz.peekHead || ui.peekHead || 'What you walk away with');
+    setText(els.introPeekTag, quiz.peekTag || ui.peekTag || (items.length + ' things'));
+    items.forEach(function (item, i) {
+      var li = document.createElement('li');
+      var n = document.createElement('span');
+      n.className = 'peek-n';
+      n.setAttribute('aria-hidden', 'true');
+      n.textContent = pad(i + 1);
+      var body = document.createElement('div');
+      if (typeof item === 'string') {
+        var b = document.createElement('b');
+        b.textContent = item;
+        body.appendChild(b);
+      } else {
+        var bt = document.createElement('b');
+        bt.textContent = item.b || '';
+        body.appendChild(bt);
+        if (item.i) {
+          var it = document.createElement('i');
+          it.textContent = item.i;
+          body.appendChild(it);
+        }
+      }
+      li.appendChild(n);
+      li.appendChild(body);
+      els.introPeekList.appendChild(li);
+    });
+    els.introPeek.hidden = false;
+  }
+
   function renderIntro() {
     var quiz = state.quiz;
     var ui = state.data.ui || {};
@@ -227,6 +268,7 @@
     setText(els.introEyebrow, quiz.eyebrow || '');
     setText(els.introTitle, quiz.headline);
     setText(els.introLead, quiz.lead || '');
+    renderPeek(quiz, ui);
     setText(els.introMicro, quiz.micro || '');
     setText(els.startLabel, quiz.startLabel || 'Start the check');
   }

@@ -128,6 +128,37 @@ button { font-family: inherit; }
 
 .intro-lead em { font-style: italic; color: var(--ink); }
 
+.getbox {
+  margin-top: 14px;
+  padding: 9px 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.getbox-head {
+  margin: 0 0 5px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.getbox-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.getbox-list li { display: flex; gap: 6px; }
+.getbox-list li::before { content: "\2192"; flex: none; font-weight: 600; color: var(--teal); }
+
 .intro-foot {
   padding: 26px 0 max(22px, env(safe-area-inset-bottom));
 }

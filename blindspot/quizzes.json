@@ -14,10 +14,12 @@
     "whyLabel": "What’s actually happening",
     "tomorrowLabel": "Tomorrow · try this once",
     "ctaEyebrow": "Next step",
-    "ctaTitle": "Want the full map?",
-    "ctaBody": "The 10-question precision read takes the same idea one layer deeper. Or start with the free 10-page starter guide.",
+    "ctaTitle": "See where this fits in the order",
+    "ctaBody": "Ten questions, about 30 seconds. You’ll get your pattern and the stage it belongs to in the four-stage order. Or start with the free 10-page starter guide.",
+    "peekHead": "What you walk away with",
+    "peekTag": "3 things",
     "precisionNote": "About 30 seconds · free · no sign-up",
-    "ctaBridge": "That’s the blind spot. If you want the next layer — where your answers sit in the four-stage order — it’s right here.",
+    "ctaBridge": "That’s the blind spot. Most people fix this one piece and slide right back. The 10-question read shows where it sits in the order.",
     "legal": "NoForceLab is educational and is not medical advice, diagnosis, or treatment. If you are pregnant or nursing, under 18, living with a medical condition, or taking medication, talk with your doctor before changing how you eat. Individual results vary.",
     "safety": "If food or how you feel about your body is making things hard right now: in the US, call or text 988, or reach the National Alliance for Eating Disorders helpline at 1-866-662-1235 (Mon–Fri, 9am–7pm ET).",
     "footerNote": "© 2026 NoForceLab",
@@ -82,13 +84,18 @@
   "quizzes": {
     "blindspot": {
       "title": "Why you still feel stuck even when you’re trying — NoForceLab",
-      "description": "A 5-question check on energy, meals, and routine habits. In about 25 seconds, see the hidden brake underneath — and one thing to try tomorrow.",
+      "description": "A 5-question check on energy, meals, and routine habits. In about 25 seconds: the hidden brake underneath, what most people get backwards, and one thing to try tomorrow.",
       "edition": "Self-check",
       "eyebrow": "The blind-spot read",
       "headline": "Why you still feel stuck even when you’re trying",
-      "lead": "Five quick questions about energy, meals, and the shape of your week. In about 25 seconds you’ll see the hidden brake underneath — and one thing to try tomorrow.",
-      "startLabel": "Start the check",
+      "lead": "Five quick questions about energy, meals, and the shape of your week. In about 25 seconds: the hidden brake underneath, what most people get backwards, and one thing to try tomorrow.",
+      "startLabel": "Show me the hidden brake",
       "micro": "5 questions · about 25 seconds · no sign-up",
+      "peek": [
+        { "b": "The hidden brake", "i": "what’s actually making you feel stuck" },
+        { "b": "What most people get backwards", "i": "the habit that looks right and isn’t" },
+        { "b": "One thing to try tomorrow", "i": "small enough to actually do" }
+      ],
       "resultEyebrow": "Your blind spot",
       "tieBreak": [
         "muscle_drain",
@@ -216,13 +223,18 @@
     },
     "muscle-drain": {
       "title": "Eating less — and nothing’s moving? — NoForceLab",
-      "description": "A 4-question check for people who are already eating less. In about 20 seconds, see what your body may be running on — and one thing to try tomorrow.",
+      "description": "A 4-question check for people who are already eating less. In about 20 seconds: what your body may be running on instead, why the scale stalls, and one thing to eat tomorrow.",
       "edition": "Under-eating check",
       "eyebrow": "The under-eating check",
       "headline": "Eating less — and nothing’s moving?",
-      "lead": "Four quick questions for people who are already cutting back. About 20 seconds. You’ll see what your body may be running on instead — and what to try tomorrow.",
-      "startLabel": "Start the check",
+      "lead": "Four quick questions for people who are already cutting back. About 20 seconds. You’ll see what your body may be running on instead, why the scale stalls, and what to eat tomorrow.",
+      "startLabel": "See what my body is running on",
       "micro": "4 questions · about 20 seconds · no sign-up",
+      "peek": [
+        { "b": "What your body is burning instead", "i": "when the cut is this steep" },
+        { "b": "Why the scale stopped", "i": "eating less, with less engine" },
+        { "b": "One thing to eat tomorrow", "i": "a real breakfast, protein first" }
+      ],
       "resultEyebrow": "Your blind spot",
       "tieBreak": [
         "muscle_drain",
@@ -327,13 +339,18 @@
     },
     "macro-trap": {
       "title": "Hitting your macros — and still wiped out? — NoForceLab",
-      "description": "A 4-question check for people who already track protein, carbs, and fat. In about 20 seconds, see what the numbers don’t show — and what to change tomorrow.",
+      "description": "A 4-question check for people who already track protein, carbs, and fat. In about 20 seconds: what the numbers don’t count, why “clean” can still feel flat, and what to add tomorrow.",
       "edition": "Nutrient-gap check",
       "eyebrow": "The nutrient-gap check",
       "headline": "Hitting your macros — and still wiped out?",
-      "lead": "Four quick questions for people who already track protein, carbs, and fat. About 20 seconds. You’ll see what the numbers don’t show — and what to change tomorrow.",
-      "startLabel": "Start the check",
+      "lead": "Four quick questions for people who already track protein, carbs, and fat. About 20 seconds. You’ll see what the numbers don’t count, why “clean” can still feel flat, and what to add tomorrow.",
+      "startLabel": "See what the numbers miss",
       "micro": "4 questions · about 20 seconds · no sign-up",
+      "peek": [
+        { "b": "What macros don’t count", "i": "the minerals that turn food into energy" },
+        { "b": "Why “clean” still feels flat", "i": "the same five foods, every day" },
+        { "b": "One thing to add tomorrow", "i": "a new color on your next plate" }
+      ],
       "resultEyebrow": "Your blind spot",
       "tieBreak": [
         "macro_trap",
@@ -438,13 +455,18 @@
     },
     "3pm-crash": {
       "title": "That 3 p.m. crash isn’t a willpower problem — NoForceLab",
-      "description": "A 4-question check on your afternoon, sleep, and what you reach for at 3. About 20 seconds. See where the crash starts — and one thing to try tomorrow morning.",
+      "description": "A 4-question check on your afternoon, sleep, and what you reach for at 3. About 20 seconds: where the crash starts, the night habit behind it, and one thing to try tomorrow morning.",
       "edition": "3 p.m. crash check",
       "eyebrow": "The 3 p.m. crash check",
       "headline": "That 3 p.m. crash isn’t a willpower problem",
-      "lead": "Four quick questions about your afternoon, sleep, and what you reach for at 3. About 20 seconds. You’ll see where the crash starts — and one thing to try tomorrow morning.",
-      "startLabel": "Start the check",
+      "lead": "Four quick questions about your afternoon, sleep, and what you reach for at 3. About 20 seconds. You’ll see where the crash starts, the night habit behind it, and one thing to try tomorrow morning.",
+      "startLabel": "Find where my crash starts",
       "micro": "4 questions · about 20 seconds · no sign-up",
+      "peek": [
+        { "b": "Where your 3 p.m. crash starts", "i": "and why more coffee can make it worse" },
+        { "b": "The night habit behind it", "i": "short sleep, late caffeine, cortisol" },
+        { "b": "One thing to do tomorrow morning", "i": "a breakfast that steadies the drop" }
+      ],
       "resultEyebrow": "Your blind spot",
       "tieBreak": [
         "crash_loop",
@@ -549,21 +571,26 @@
     },
     "myth-or-fact": {
       "title": "3 food myths almost everyone still believes — NoForceLab",
-      "description": "Three quick Myth or Fact questions about calories, fullness, and counting. About 20 seconds. See which old rule is still steering your plate — and the one to drop today.",
+      "description": "Three quick Myth or Fact questions about calories, fullness, and counting. About 20 seconds: your score out of 3, what each myth gets wrong, and the one rule to drop today.",
       "edition": "Myth or Fact",
       "eyebrow": "Myth or Fact · 3 questions",
       "headline": "3 food myths almost everyone still believes",
-      "lead": "Three quick Myth or Fact questions about calories, fullness, and counting. About 20 seconds. You’ll see which old rule is still steering your plate — and the one to drop today.",
-      "startLabel": "Start the 3 questions",
+      "lead": "Three quick Myth or Fact questions about calories, fullness, and counting. About 20 seconds. You’ll get your score out of 3, what each myth gets wrong, and the one to drop today.",
+      "startLabel": "Test the 3 myths",
       "micro": "3 questions · about 20 seconds · no sign-up",
+      "peek": [
+        { "b": "Your score out of 3", "i": "which old rules you still believe" },
+        { "b": "What each myth gets wrong", "i": "one short answer per myth" },
+        { "b": "The one rule to drop today", "i": "instead of counting" }
+      ],
       "resultEyebrow": "Your score",
       "resultMode": "score",
       "whyLabel": "The short answer",
       "tomorrowLabel": "Instead of counting · try this once",
       "ctaEyebrow": "Next step",
-      "ctaTitle": "Want the no-counting version?",
-      "ctaBody": "The 10-question precision read shows which pattern is really driving your plate. Or start with the free 10-page starter guide.",
-      "ctaBridge": "Those are the three. NoForceLab’s whole approach is not counting at all — just a few rules that fit a real day.",
+      "ctaTitle": "See which pattern is driving your plate",
+      "ctaBody": "Ten questions, about 30 seconds. You’ll get your pattern and the stage it belongs to. Or start with the free 10-page starter guide.",
+      "ctaBridge": "Those are the three. Most people keep counting anyway, because it feels like control. NoForceLab skips counting entirely: a few rules that fit a real day.",
       "questions": [
         {
           "id": "x1",
