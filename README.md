@@ -69,3 +69,11 @@ Chromium headless at 390×844 and 360×740 (mobile, touch): intro fits the viewp
 A separate, JSON-driven micro-quiz front door lives in `blindspot/` (`/blindspot/?q=slug`).
 The files above are unchanged by it. To add a thread-matched quiz, edit
 `blindspot/quizzes.json` only — see `blindspot/README.md`.
+
+## Plateau Check (`/plateau/`)
+
+A standalone KO/EN 1-minute plateau self-check (`plateau/index.html`): 7 questions + 1 safety
+check-in → #1 cause report, timing exceptions, one 48-hour action, planned pricing (no
+payment), and the book CTA. Shares `assets/fonts.css`, `assets/emblem.svg` and
+`assets/cover.jpg`; scoring and copy live in `plateau/assets/app.js`. Logic doc:
+`athq/pickle/plateau-logic-2026-12-21.md`. The root funnel and blindspot files are unchanged.
