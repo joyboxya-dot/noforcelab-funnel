@@ -123,7 +123,7 @@
       prompt: 'Lately, which of these sound like you? Pick all that apply.',
       help: 'Pick as many as fit',
       options: [
-        { id: 'fake_hunger', label: 'Not really hungry, but constantly peckish' },
+        { id: 'fake_hunger', label: 'Not really hungry, but I keep wanting a snack' },
         { id: 'night_sweet', label: 'I crave sweets or a late-night snack' },
         { id: 'stress_eat', label: 'Stress is high, and that’s when I overeat' },
         { id: 'shame_restrict', label: 'I feel guilty after eating and eat even less the next day' },
@@ -154,16 +154,16 @@
       name: 'Carbs and salt both running low',
       title: 'Carbs and salt are both running low',
       known: 'You already know the “cut carbs” part. What you keep skipping is the other half: you drop the rice, sip plain water, and wonder why you’re puffier and hungrier by 4 p.m. The skipping is what makes it bigger.',
-      twist: 'Here’s the bit that rarely gets said: when carbs drop, water goes with them — and if salt is low too, your body clamps down on whatever water is left. Eating less makes you puffier, and hunger turns into a vague “am I even hungry?” hum. The coach’s first move with low-carb days: raise the salt-water cups, not lower them.',
+      twist: 'Here’s the bit that rarely gets said: when carbs drop, water goes with them — and if salt is low too, your body clamps down on whatever water is left. Eating less makes you puffier, and hunger turns into a vague “am I even hungry?” hum. The coach’s first move with low-carb days: raise the salt-water cups (a pinch of sea salt in a glass of water), not lower them.',
       evidence: 'carbs + salt combo in 82 consultations',
-      do: ['When you’re peckish or thirsty, drink a cup of salt water — same strength, usually 2–3 cups a day', 'Make the next meal a full one, with one carb (rice, sweet potato, bread) back in'],
+      do: ['When you feel like nibbling or you’re thirsty, drink a cup of salt water (a pinch of sea salt in a glass of water) — same strength, usually 2–3 cups a day', 'Make the next meal a full one, with one carb (rice, sweet potato, bread) back in'],
       dont: 'Trying to push through on plain water, or cutting carbs further'
     },
     restrict_rebound: {
       name: 'Eating less, body holding on',
       title: 'The less you eat, the more your body holds on',
       known: 'You already know the rule “eat less, lose weight.” So when the scale stops, you eat even less. That’s the part that’s making it worse, not better.',
-      twist: 'Here’s what the chats show: days of barely eating and the scale still not moving isn’t a willpower problem — your body has switched to saving mode. The coach heard “three days of barely eating and not even a kilo” over and over, and the first thing she did was not cut more. She made one meal a full one. Stopping the starve is step one.',
+      twist: 'Here’s what the chats show: days of barely eating and the scale still not moving isn’t a willpower problem — your body has switched to saving mode. The coach heard “three days of barely eating and not even a pound” over and over, and the first thing she did was not cut more. She made one meal a full one. Stopping the starve is step one.',
       evidence: 'restriction and fasting — the most-discussed theme in the chats',
       do: ['Make one meal full — what you actually want, with vinegar before it', 'Stop stretching fasts; eat the meal you skipped'],
       dont: 'Making up for it the next day by skipping or cutting back'
@@ -172,7 +172,7 @@
       name: 'Short sleep opens appetite first',
       title: 'Short sleep is opening your appetite first',
       known: 'You know bad sleep isn’t helping. Yet the evening coffee or kombucha is still there — the one you don’t count as a habit. That’s the one that comes back as sugar cravings tomorrow.',
-      twist: 'The piece people miss: short sleep turns appetite up before anything else. Evening coffee and kombucha shake your sleep and return as next-day hunger. Today isn’t a menu day — it’s a “bed 30 minutes earlier” day.',
+      twist: 'The piece people miss: short sleep turns appetite up before anything else. Evening coffee and kombucha shake your sleep and return as next-day hunger. Today isn’t about the menu. It’s about getting to bed 30 minutes earlier.',
       evidence: 'sleep checked in 93 consultations · caffeine theme in 188',
       do: ['Cut coffee and kombucha 8 hours before bed', 'Go to bed 30 minutes earlier tonight — sleep before menu'],
       dont: 'Pushing through a tired day on sweets and more coffee'
@@ -181,7 +181,7 @@
       name: 'An unsettled stomach comes first',
       title: 'An unsettled stomach is blurring the signals',
       known: '“My stomach’s just off” — and then you take vinegar on an empty stomach anyway. That’s the part that keeps it angry.',
-      twist: 'What the coach checks first here isn’t the menu — it’s not lying down for 1–2 hours after eating, and moving vinegar and salt water to after meals. When your stomach is off, fullness and hunger signals get mixed, and you get that weird “full but still peckish” state.',
+      twist: 'What the coach checks first here isn’t the menu — it’s not lying down for 1–2 hours after eating, and moving vinegar and salt water (a pinch of sea salt in a glass of water) to after meals. When your stomach is off, fullness and hunger signals get mixed, and you get that weird “full but still wanting a snack” state.',
       evidence: 'stomach discomfort checked in 94 consultations',
       do: ['Stay upright for 1–2 hours after a meal', 'On a stomach-off day, take vinegar and salt water after eating, spread out'],
       dont: 'Stretching a fast while your stomach is off, or vinegar on an empty stomach'
@@ -190,28 +190,28 @@
       name: 'Stress turns into late-night cravings',
       title: 'Stress is landing as late-night sweets',
       known: 'Stress hits, you want a late-night snack — you know this already. So you try to beat it with willpower. Then you skip food the next day. That’s the loop doing the damage.',
-      twist: 'Here’s the secret: on a high-stress day, willpower isn’t the answer. Your body reaches for quick energy — refined carbs, sweets — and the next day brings puffiness and hunger. On those days the coach puts permission and basic defense first, not a stricter menu — and a cup of salt water 30 minutes before the usual snack hour.',
+      twist: 'On high-stress days, your body reaches for quick energy first — that’s not a discipline problem. Refined carbs and sweets are the fastest hit, and the next day brings puffiness and hunger. On those days the coach puts permission and basic defense first, not a stricter menu — and a cup of salt water (a pinch of sea salt in a glass of water) 30 minutes before the usual snack hour.',
       evidence: 'stress in 86 consultations · late-night or binge theme in 122',
-      do: ['Add enough protein and fat to dinner so the evening isn’t empty', 'Before the snack hour (30 minutes before you’d usually reach), drink a cup of salt water'],
+      do: ['Add enough protein and fat to dinner so the evening isn’t empty', 'Before the snack hour (30 minutes before you’d usually reach), drink a cup of salt water (a pinch of sea salt in a glass of water)'],
       dont: 'Trying to beat late-night cravings by willpower, then skipping food the next day'
     },
     cycle_water: {
       name: 'A cycle-phase window',
       title: 'This is a cycle-phase window',
       known: 'You know you puff up before your period. And every time it happens, you treat it as failure and eat even less. That’s the worst thing you can do right now.',
-      twist: 'This window isn’t your diet failing — it’s water held by the cycle. The coach’s call for before and during your period: eat what you want and enjoy it, don’t cut portions in advance, and keep the salt water warm and spread out. Fasting here works against you.',
+      twist: 'This window isn’t your diet failing — it’s water held by the cycle. The coach’s call for before and during your period: eat what you want and enjoy it, don’t cut portions in advance, and keep the salt water (a pinch of sea salt in a glass of water) warm and spread out. Fasting here works against you.',
       evidence: 'cycle in 90 consultations · cycle theme in 304',
-      do: ['Before and during your period, eat what you want and enjoy it — don’t cut portions in advance', 'Salt water, warm and spread across the day — a cup or two'],
+      do: ['Before and during your period, eat what you want and enjoy it — don’t cut portions in advance', 'Salt water (a pinch of sea salt in a glass of water), warm and spread across the day — a cup or two'],
       dont: 'Treating cycle puffiness as failure and eating less, or drinking salt water too salty all at once'
     },
     fake_hunger: {
-      name: 'That peckish feeling may be false hunger',
-      title: 'That peckish feeling may be false hunger',
+      name: 'That snacky feeling may be false hunger',
+      title: 'That snacky feeling may be false hunger',
       known: '“Not really hungry, but I want something” — you shrug it off as a habit and reach for a snack. You already know how that ends.',
-      twist: 'Here’s what’s actually happening: when sodium and potassium run low, your body mis-sends the hunger signal. It’s called false hunger. The coach’s first move: a cup of salt water before any snack. Give it ten minutes and you’ll see — oh. That wasn’t hunger.',
+      twist: 'Here’s what’s actually happening: when sodium and potassium run low, that snacky feeling can feel exactly like hunger. The coach calls it false hunger. Her first move: a cup of salt water (a pinch of sea salt in a glass of water) before any snack. Give it ten minutes and you’ll see — oh. That wasn’t hunger.',
       evidence: 'salt missing in 71 consultations',
-      do: ['When peckish, a cup of salt water first — before a snack', 'Vinegar 15 minutes before a carb meal (capsules are fine)'],
-      dont: 'Trying to out-will the peckishness, or reaching straight for sweets'
+      do: ['When you feel like a snack, a cup of salt water (a pinch of sea salt in a glass of water) first — before the snack', 'Vinegar 15 minutes before a carb meal (capsules are fine)'],
+      dont: 'Trying to out-will the snack craving, or reaching straight for sweets'
     },
     shame_loop: {
       name: 'The guilt-and-permission loop comes first',
@@ -524,12 +524,12 @@
     var has = function (x) { return sig.indexOf(x) > -1; };
     var lowCarb = a.carb_meal === 'low_carb' || a.carb_meal === 'skip_meal' || a.carb_meal === 'fasting';
 
-    if (a.cycle === 'pre') out.push('Before or during your period: warm salt water through the day, and enjoy what you crave without cutting portions first');
+    if (a.cycle === 'pre') out.push('Before or during your period: warm salt water (a pinch of sea salt in a glass of water) through the day, and enjoy what you crave without cutting portions first');
     if (a.cycle === 'ovulation') out.push('Around ovulation: eat what you want, fully — and stay upright for an hour after meals');
     if (has('stress_eat')) out.push('On a high-stress day, permission and basic defense come before fixing the menu');
     if (a.gut === 'often' || a.gut === 'sometimes') out.push('If heartburn or reflux shows up, take vinegar after meals — not on an empty stomach');
-    if (lowCarb) out.push('On a day with almost no carbs, go up to 3–4 cups of salt water — same strength');
-    if (has('night_sweet')) out.push('On a late-night craving: a cup of salt water first; if it stays, allow it and keep the basic defense');
+    if (lowCarb) out.push('On a day with almost no carbs, go up to 3–4 cups of salt water (a pinch of sea salt in a glass of water) — same strength');
+    if (has('night_sweet')) out.push('On a late-night craving: a cup of salt water (a pinch of sea salt in a glass of water) first; if it stays, allow it and keep the basic defense');
     if (has('scale_anxiety')) out.push('On a day the scale decides your mood, skip the scale today');
     if (has('shame_restrict') || has('allow_rebound')) out.push('The day after: no fasting — go straight back to a normal meal');
     if (a.sleep === 'late_caffeine') out.push('Cut evening coffee and kombucha 8 hours before bed');
