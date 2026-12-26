@@ -1,4 +1,4 @@
-/* NoForceLab — 60-second pattern read
+/* NoForceLab — 30-second pattern read
    Palette: deep teal #0D4F4E, cream #F8F6F1, warm grey, one brass accent. */
 
 :root {
@@ -97,9 +97,11 @@ button { font-family: inherit; }
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 16px 0 10px;
+  justify-content: flex-start;
+  padding: 10px 0 8px;
 }
+
+.intro .eyebrow { margin-bottom: 8px; }
 
 .emblem {
   display: block;
@@ -109,24 +111,47 @@ button { font-family: inherit; }
 }
 
 .intro h1 {
-  margin: 0 0 18px;
+  margin: 0 0 10px;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(36px, 10.6vw, 54px);
-  line-height: 1.04;
+  font-size: clamp(30px, 8.6vw, 44px);
+  line-height: 1.05;
   letter-spacing: -.012em;
-  max-width: 12ch;
+  max-width: 14ch;
 }
 
 .intro-lead {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.62;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--ink-soft);
-  max-width: 40ch;
+  max-width: 44ch;
 }
 
 .intro-lead em { font-style: italic; color: var(--ink); }
+
+/* Question 01 sits on the first screen, right under the title. */
+
+.first-q { margin-top: 14px; }
+
+.first-q-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+}
+
+.first-q .progress { margin-bottom: 12px; }
+
+.q-text-first {
+  font-size: clamp(22px, 6.2vw, 27px);
+  line-height: 1.24;
+}
+
+.answers-first {
+  padding: 12px 0 2px;
+}
 
 .getbox {
   margin-top: 14px;
@@ -160,7 +185,7 @@ button { font-family: inherit; }
 .getbox-list li::before { content: "\2192"; flex: none; font-weight: 600; color: var(--teal); }
 
 .intro-foot {
-  padding: 26px 0 max(22px, env(safe-area-inset-bottom));
+  padding: 14px 0 max(16px, env(safe-area-inset-bottom));
 }
 
 .btn {
@@ -189,6 +214,7 @@ button { font-family: inherit; }
 .unsure:focus-visible,
 .icon-btn:focus-visible,
 .link-btn:focus-visible,
+.share-btn:focus-visible,
 .cta-btn:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--teal);
@@ -501,6 +527,62 @@ summary:focus-visible {
   font-size: 13px;
   line-height: 1.5;
   color: var(--ink-soft);
+}
+
+/* Share card (result screen, under the Tonight card) */
+
+.share {
+  margin-top: 14px;
+  padding: 13px 16px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.share[hidden] { display: none; }
+
+.share-label {
+  margin: 0 0 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.share-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.32;
+  letter-spacing: -.004em;
+  text-wrap: pretty;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0 20px;
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.share-btn:hover { background: var(--teal-mist); }
+
+.share-btn.is-copied {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #F6F2E7;
 }
 
 .bridge {

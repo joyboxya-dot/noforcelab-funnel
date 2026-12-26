@@ -1,8 +1,11 @@
-/* NoForceLab — 60-second pattern read
-   Compressed 10-question read: 7 eating-pattern items + 3 safety check-ins.
+/* NoForceLab — 30-second pattern read
+   Ten questions: 7 eating-pattern items + 3 safety check-ins. Question 01 is
+   answered on the first screen (the intro screen), so the first tap starts
+   the quiz; questions 02 to 10 live on the quiz screen.
    The three safety items keep the original trigger flags (purge urge,
    chewing/spitting, self-harm) so the crisis panel appears exactly as before.
-   The result gives one plain reason + one thing to try tonight, then the book. */
+   The result gives one plain reason + one thing to try tonight, a one-line
+   copyable share card, then the book. */
 (function () {
   'use strict';
 
@@ -42,7 +45,8 @@
       lead: 'You know how to hold back — that isn’t the problem. The tighter the rule, the stronger the rebound.',
       detail: 'Your answers cluster around swapping, shrinking, and postponing what you actually want to eat. That works for a while, and then the body answers back. The cycle restarts because the rule, not the signal, was doing the work.',
       tonight: 'Eat one food you’ve been calling “bad” — sitting down, on a plate, with nothing planned to make up for it tomorrow.',
-      tonightWhy: 'With no forbidden list, there is nothing to break. That is Stage 0 of the method.'
+      tonightWhy: 'With no forbidden list, there is nothing to break. That is Stage 0 of the method.',
+      share: 'Mine said Restrict-and-Rebound. Rude. Accurate, but rude.'
     },
     stress_eat: {
       name: 'The Mood-First Pattern',
@@ -50,7 +54,8 @@
       lead: 'Your eating follows your mood more closely than your hunger.',
       detail: 'Comfort eating after a hard day isn’t a character flaw. It’s a signal that something upstream — stress, sleep, or a day with no pause in it — is asking for attention before any menu can help.',
       tonight: 'Before you reach for anything tonight, stop for ten seconds and name the moment: tired, angry, lonely, or hungry. Then decide.',
-      tonightWhy: 'Emotional eating starts at a moment of transition, not at hunger. Name the moment and a choice opens up.'
+      tonightWhy: 'Emotional eating starts at a moment of transition, not at hunger. Name the moment and a choice opens up.',
+      share: 'Mine said Mood-First. I don’t break on Sunday because of food. The week just has to land somewhere.'
     },
     irregular: {
       name: 'The Out-of-Sync Pattern',
@@ -58,7 +63,8 @@
       lead: 'Your body gets its signals at unpredictable hours.',
       detail: 'Irregular sleep and a food-filled mind keep hunger and fullness from arriving on time. Restoring the rhythm usually matters more than changing what’s on the plate.',
       tonight: 'Set one wake-up time for tomorrow — and keep it the same on Saturday.',
-      tonightWhy: 'Getting up at the same hour every day, weekend included, sets the clock that decides when you get sleepy and hungry.'
+      tonightWhy: 'Getting up at the same hour every day, weekend included, sets the clock that decides when you get sleepy and hungry.',
+      share: 'Mine said Out-of-Sync. My sleep and my hunger haven’t been on speaking terms.'
     },
     night_reward: {
       name: 'The Late-Reward Pattern',
@@ -66,7 +72,8 @@
       lead: 'The pressure of the day tends to land on the evening.',
       detail: 'When the day is spent holding things together for everyone else, food becomes the reward at the end of it. The fix is less about the fridge and more about what the day is missing.',
       tonight: 'Tonight, eat in this order: something with broth or fat first, then the protein, then the vegetables, then the bread or rice. Same amount — only the order changes.',
-      tonightWhy: 'Nothing is taken off the plate. You just move the carbohydrate to the end.'
+      tonightWhy: 'Nothing is taken off the plate. You just move the carbohydrate to the end.',
+      share: 'Mine said Late-Reward. The day runs out, and food is the only thing left that’s mine.'
     },
     clear: {
       name: 'The Clear-Signal Pattern',
@@ -74,11 +81,12 @@
       lead: 'Your answers show few of the restriction-and-rebound signals — and that is worth protecting.',
       detail: 'The diet cycle has not taken hold the way it has for most readers. The 4-stage order is still the map, but your work is maintenance: keep the signals clear, and know what to do if a rule creeps back in.',
       tonight: 'Keep one thing steady tonight: eat in the order — protein and vegetables first, bread or rice last.',
-      tonightWhy: 'Nothing to fix yet. The order is the easiest thing to hold.'
+      tonightWhy: 'Nothing to fix yet. The order is the easiest thing to hold.',
+      share: 'Mine said Clear-Signal. Nothing to fix yet. I’m keeping the order.'
     }
   };
 
-  var state = { index: 0, answers: {}, busy: false };
+  var state = { index: 0, answers: {}, busy: false, started: false };
 
   /* ---- scoring ---- */
 
@@ -122,7 +130,6 @@
   };
 
   var els = {
-    start: $('start-btn'),
     back: $('back-btn'),
     counter: $('counter'),
     part: $('part-label'),
@@ -132,6 +139,12 @@
     qEyebrow: $('q-eyebrow'),
     qText: $('q-text'),
     answers: $('answers'),
+    q1Counter: $('q1-counter'),
+    q1Part: $('q1-part'),
+    q1Progress: $('q1-progress'),
+    q1ProgressFill: $('q1-progress-fill'),
+    q1Text: $('q1-text'),
+    q1Answers: $('q1-answers'),
     resultTitle: $('result-title'),
     resultPattern: $('result-pattern'),
     resultLead: $('result-lead'),
@@ -141,6 +154,9 @@
     tonight: $('tonight'),
     tonightAction: $('tonight-action'),
     tonightWhy: $('tonight-why'),
+    share: $('share'),
+    shareText: $('share-text'),
+    shareBtn: $('share-btn'),
     retake: $('retake-btn'),
     cta: $('cta-link'),
     freeCta: $('free-cta-link'),
@@ -193,11 +209,63 @@
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
+  /* Question 01 on the intro screen. It shows the same prompt and answer
+     buttons as the quiz screen, so the first tap is the start of the read. */
+  function renderIntroQuestion() {
+    var q = QUESTIONS[0];
+    els.q1Text.textContent = q.prompt;
+    els.q1Counter.textContent = '01 / ' + TOTAL;
+    els.q1ProgressFill.style.width = ((1 / TOTAL) * 100) + '%';
+    els.q1Progress.setAttribute('aria-valuenow', '1');
+    els.q1Progress.setAttribute('aria-valuemax', String(TOTAL));
+    var buttons = els.q1Answers.querySelectorAll('[data-answer]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].classList.toggle('is-picked', state.answers[q.id] === buttons[i].getAttribute('data-answer'));
+      buttons[i].disabled = false;
+    }
+  }
+
+  function pickFirst(value) {
+    if (state.busy) return;
+    var q = QUESTIONS[0];
+    state.answers[q.id] = value;
+
+    var buttons = els.q1Answers.querySelectorAll('[data-answer]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].classList.toggle('is-picked', buttons[i].getAttribute('data-answer') === value);
+      buttons[i].disabled = true;
+    }
+
+    if (!state.started) {
+      state.started = true;
+      gaEvent('quiz_start', { entry: 'intro' });
+    }
+
+    state.busy = true;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.setTimeout(function () {
+      state.busy = false;
+      state.index = 1;
+      show('quiz');
+      renderQuestion();
+    }, reduce ? 0 : 140);
+  }
+
+  function resetQuiz(entry) {
+    state.index = 0;
+    state.answers = {};
+    state.busy = false;
+    state.started = true;
+    gaEvent('quiz_start', { entry: entry });
+    show('intro');
+    renderIntroQuestion();
+  }
+
   function renderQuestion() {
     var q = QUESTIONS[state.index];
     var isPattern = state.index < PATTERN_QUESTIONS.length;
 
-    els.part.textContent = isPattern ? 'Part 1 · How you eat' : 'Part 2 · A quick check-in';
+    els.part.textContent = isPattern ? 'Part 1: How you eat' : 'Part 2: A quick check-in';
     els.qEyebrow.textContent = isPattern ? 'How you eat' : 'A quick check-in';
     els.counter.textContent = pad(state.index + 1) + ' / ' + TOTAL;
     els.qText.textContent = q.prompt;
@@ -218,15 +286,7 @@
       buttons[i].disabled = false;
     }
 
-    els.back.setAttribute('aria-label', state.index === 0 ? 'Back to start' : 'Previous question');
-  }
-
-  function startQuiz() {
-    state.index = 0;
-    state.answers = {};
-    state.busy = false;
-    show('quiz');
-    renderQuestion();
+    els.back.setAttribute('aria-label', state.index === 1 ? 'Back to question 1' : 'Previous question');
   }
 
   function pick(value) {
@@ -255,11 +315,12 @@
 
   function goBack() {
     if (state.busy) return;
-    if (state.index > 0) {
+    if (state.index > 1) {
       state.index -= 1;
       renderQuestion();
     } else {
       show('intro');
+      renderIntroQuestion();
     }
   }
 
@@ -300,6 +361,13 @@
     renderSafety(res.safetyFlags);
     // On the safety result the page stays gentle: no food challenge, no buy bar.
     if (els.tonight) els.tonight.hidden = res.safetyFlags.length > 0;
+    // The share line carries no link. It is hidden on the safety result too.
+    if (els.share) {
+      els.share.hidden = res.safetyFlags.length > 0;
+      els.shareText.textContent = type.share;
+      els.shareBtn.textContent = 'Copy';
+      els.shareBtn.classList.remove('is-copied');
+    }
 
     els.cta.setAttribute('href', GUMROAD_URL);
     if (els.freeCta) els.freeCta.setAttribute('href', GUMROAD_FREE_URL);
@@ -369,17 +437,57 @@
 
   initAnalytics();
 
+  /* ---- share card (result screen) ----
+     Copies one plain line with the reader's pattern name. No link in the text. */
+
+  function shareCopied(ok) {
+    els.shareBtn.textContent = ok ? 'Copied' : 'Copy failed';
+    els.shareBtn.classList.toggle('is-copied', ok);
+    window.setTimeout(function () {
+      els.shareBtn.textContent = 'Copy';
+      els.shareBtn.classList.remove('is-copied');
+    }, 1800);
+  }
+
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '0';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(area);
+    shareCopied(ok);
+  }
+
+  function copyShare() {
+    var text = els.shareText.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { shareCopied(true); }, function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
   /* ---- events ---- */
 
-  els.start.addEventListener('click', function () {
-    gaEvent('quiz_start', { entry: 'intro' });
-    startQuiz();
+  renderIntroQuestion();
+
+  els.q1Answers.addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-answer]');
+    if (!btn || !els.q1Answers.contains(btn)) return;
+    pickFirst(btn.getAttribute('data-answer'));
   });
   els.retake.addEventListener('click', function () {
-    gaEvent('quiz_start', { entry: 'retake' });
-    startQuiz();
+    resetQuiz('retake');
   });
   els.back.addEventListener('click', goBack);
+  if (els.shareBtn) els.shareBtn.addEventListener('click', copyShare);
 
   els.answers.addEventListener('click', function (event) {
     var btn = event.target.closest('[data-answer]');
@@ -404,11 +512,13 @@
   watchCtaCard();
 
   document.addEventListener('keydown', function (event) {
-    if (!screens.quiz.classList.contains('is-active')) return;
+    var onIntro = screens.intro.classList.contains('is-active');
+    var onQuiz = screens.quiz.classList.contains('is-active');
+    if (!onIntro && !onQuiz) return;
     var key = event.key.toLowerCase();
-    if (key === '1' || key === 'y') { event.preventDefault(); pick('yes'); }
-    else if (key === '2' || key === 'n') { event.preventDefault(); pick('no'); }
-    else if (key === '3' || key === 'u') { event.preventDefault(); pick('unknown'); }
-    else if (event.key === 'Backspace' || event.key === 'ArrowLeft') { event.preventDefault(); goBack(); }
+    if (key === '1' || key === 'y') { event.preventDefault(); if (onIntro) pickFirst('yes'); else pick('yes'); }
+    else if (key === '2' || key === 'n') { event.preventDefault(); if (onIntro) pickFirst('no'); else pick('no'); }
+    else if (key === '3' || key === 'u') { event.preventDefault(); if (onIntro) pickFirst('unknown'); else pick('unknown'); }
+    else if (onQuiz && (event.key === 'Backspace' || event.key === 'ArrowLeft')) { event.preventDefault(); goBack(); }
   });
 })();
